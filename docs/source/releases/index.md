@@ -7,7 +7,7 @@ Latest stable release:
 
 |build|release|update|
 | :---: | :---: | :---: |
-|[15.1](./15.1)|<span style="color:green">2025-06-30</span>|2025-11-03|
+|[17](./17)|<span style="color:green">2026-06-30</span>|2026-09-29|
   
 
 
@@ -15,9 +15,9 @@ Development releases:
 
 |build|planned release|update|
 | :---: | :---: | :---: |
-|[16.0-SNAPSHOT](./16.0-SNAPSHOT)|<span style="color:orange">2026-12-31</span>|2026-06-24|
+|[16.0-SNAPSHOT](./16.0-SNAPSHOT)|<span style="color:orange">2026-12-31</span>|2026-12-15|
 |[16](./16)|<span style="color:orange">2026-12-31</span>|2026-03-05|
-|[17](./17)|<span style="color:orange">2026-06-30</span>|2026-06-23|
+|[18](./18)|<span style="color:orange">2026-12-31</span>|2026-09-29|
   
 
 
@@ -25,6 +25,7 @@ Archived stable releases:
 
 |build|release|update|
 | :---: | :---: | :---: |
+|[15.1](./15.1)|<span style="color:green">2025-06-30</span>|2025-11-03|
 |[15.0](./15.0)|<span style="color:green">2024-12-31</span>|2025-11-03|
 |[14.1](./14.1)|<span style="color:green">2024-06-30</span>|2024-06-12|
 |[14.0](./14.0)|<span style="color:green">2023-12-31</span>|2024-02-27|
