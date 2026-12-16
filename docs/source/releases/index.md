@@ -17,7 +17,7 @@ Development releases:
 | :---: | :---: | :---: |
 |[16.0-SNAPSHOT](./16.0-SNAPSHOT)|<span style="color:orange">2026-12-31</span>|2026-12-15|
 |[16](./16)|<span style="color:orange">2026-12-31</span>|2026-03-05|
-|[18](./18)|<span style="color:orange">2026-12-31</span>|2026-09-29|
+|[18](./18)|<span style="color:orange">2026-12-31</span>|2026-12-14|
   
 
 
