@@ -1,11 +1,6 @@
 ===========================
 Software Catalog (Build 18)
 ===========================
-I&T (Integration & Testing) review and results are available in the following two documents:
-
-- `Delivery and Deployment Review <PDS-B18-DDR.pdf>`_
-- `Combined TestRail Reports <PDS-B18-TestRail-reports.pdf>`_
-
 The software provided for the PDS System Build 18 are listed below and organized by category:
 
 - `Standalone Tools`_

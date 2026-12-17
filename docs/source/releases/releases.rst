@@ -4,8 +4,8 @@ Upcoming
     :glob:
     :maxdepth: 1
 
-    Latest In-Dev Software RDD (B18) <18/rdd>
-    Near-Term Plans (B18) <18/plan>
+    Latest In-Dev Software RDD (B19) <19/rdd>
+    Near-Term Plans (B19) <19/plan>
 
 Past Releases
 =============
@@ -26,3 +26,4 @@ Past Releases
     15.0 <15.0/index>
     15.1 <15.1/index>
     16 <16/index>
+    17 <17/index>
