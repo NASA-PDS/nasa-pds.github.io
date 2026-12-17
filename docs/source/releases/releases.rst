@@ -5,7 +5,7 @@ Upcoming
     :maxdepth: 1
 
     Latest In-Dev Software RDD (B19) <19/rdd>
-    Near-Term Plans (B19) <19/plan>
+    Near-Term Plans (B19) <https://github.com/orgs/NASA-PDS/projects/34/views/1>
 
 Past Releases
 =============
