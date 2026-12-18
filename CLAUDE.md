@@ -35,21 +35,18 @@ The `make github` target runs `make clean html` then copies `docs/build/html/` u
 - `docs/source/collaborate/` — Contribution guides, developer resources, OSS policy.
 - `docs/source/support/` — Contact info, discipline node support pages.
 - `docs/source/teams/` — PDS team descriptions (PDSEN operations, SWG, PMC).
-- `docs/source/conf.py` — Sphinx config. Current release is `B16`; update `release` and `version` here when cutting a new build.
+- `docs/source/builds.json` — Current and in-development build numbers; read by `conf.py` and `rdd-gen.yml`. `docs/source/conf.py` — Sphinx config.
 - `docs/source/index.rst` — Site root TOC; controls which toctrees appear in navigation.
 
 **CI workflows (`.github/workflows/`):**
 
 - `build.yml` — Triggered on pushes to non-`main` branches that touch `docs/source/**`; builds and commits HTML back to that branch. Skips if actor is `pdsen-ci` to prevent loops.
-- `rdd-gen.yml` — Runs weekly (Friday midnight); uses `pds-issues` CLI to generate `rdd.rst` for the current in-development build (matrix variable `build-number`), then rebuilds the site.
+- `rdd-gen.yml` — Runs weekly (Friday midnight); uses `pds-issues` CLI to generate `rdd.rst` for the current in-development build (`in_dev` in `builds.json`), then rebuilds the site.
 
 ## Adding a New Build Release
 
 1. Create `docs/source/releases/<N>/` with `index.rst` (software catalog table) and optionally `rdd.rst`.
-2. Add it to `docs/source/releases/releases.rst` under "Past Releases" (or "Upcoming").
-3. Update `docs/source/index.rst` if the "Current Release" pointer should change.
-4. Update `release` and `version` in `docs/source/conf.py`.
-5. Update the `build-number` matrix in `.github/workflows/rdd-gen.yml`.
+2. Update `current` and `in_dev` in `docs/source/builds.json`. This is the only place build numbers are set: `conf.py` reads it for `release`/`version`, the "Current Release" link in `index.rst`, the "Upcoming" entries and the "Past Releases" list in `releases.rst` (every `releases/<N>/index.rst` except the current and in-dev builds), and `.github/workflows/rdd-gen.yml` reads it for the build to generate. The Sphinx build also creates a placeholder `rdd.rst` for the in-dev build so its link resolves.
 
 ## RDD Generation
 

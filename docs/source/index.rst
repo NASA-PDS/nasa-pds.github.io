@@ -18,7 +18,7 @@ Sitemap
     :caption: System Releases
     :maxdepth: 0
 
-    Current Release </releases/18/index>
+    Current Release </releases/{{current_build}}/index>
     Other Releases </releases/releases>
 
 ..  toctree::
