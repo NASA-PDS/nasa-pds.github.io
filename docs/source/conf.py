@@ -20,8 +20,8 @@
 project = 'NASA PDS Software'
 copyright = '2020-2026 California Institute of Technology'
 author = 'NASA Planetary Data System'
-release = 'B17'
-version = 'B17'
+release = 'B18'
+version = 'B18'
 
 
 # -- General configuration ---------------------------------------------------
