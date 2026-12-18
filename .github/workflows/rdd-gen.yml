@@ -11,14 +11,14 @@ jobs:
     runs-on: ubuntu-latest
     if: github.actor != 'pdsen-ci'
 
-    strategy:
-        matrix:
-            build-number: ['19']
-
     steps:
       - uses: actions/checkout@v7
         with:
           token: ${{ secrets.ADMIN_GITHUB_TOKEN }}
+
+      - name: Read in-development build number
+        id: build
+        run: echo "number=$(jq -r .in_dev docs/source/builds.json)" >> "$GITHUB_OUTPUT"
 
       - name: Set up Python 3
         uses: actions/setup-python@v7
@@ -33,9 +33,9 @@ jobs:
 
       - name: Generate RDD
         run: |
-          pds-issues --token ${{ secrets.ADMIN_GITHUB_TOKEN }} --format rst --issue_state closed --build B${{matrix.build-number}} --group-by-component
-          mkdir -p docs/source/releases/${{matrix.build-number}}
-          mv pdsen_issues.rst docs/source/releases/${{matrix.build-number}}/rdd.rst
+          pds-issues --token ${{ secrets.ADMIN_GITHUB_TOKEN }} --format rst --issue_state closed --build B${{ steps.build.outputs.number }} --group-by-component
+          mkdir -p docs/source/releases/${{ steps.build.outputs.number }}
+          mv pdsen_issues.rst docs/source/releases/${{ steps.build.outputs.number }}/rdd.rst
 
       - name: Make Sphinx
         id: make

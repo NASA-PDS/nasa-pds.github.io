@@ -10,9 +10,46 @@
 # add these directories to sys.path here. If the directory is relative to the
 # documentation root, use os.path.abspath to make it absolute, like shown here.
 #
-# import os
-# import sys
-# sys.path.insert(0, os.path.abspath('.'))
+import json
+import os
+
+# -- Build numbers -----------------------------------------------------------
+
+# builds.json is the single source of truth for the current (released) and
+# in-development build numbers. rdd-gen.yml reads the same file.
+_SOURCE_DIR = os.path.dirname(os.path.abspath(__file__))
+with open(os.path.join(_SOURCE_DIR, 'builds.json'), encoding='utf-8') as _f:
+    _builds = json.load(_f)
+CURRENT_BUILD = _builds['current']
+IN_DEV_BUILD = _builds['in_dev']
+
+_RDD_PLACEHOLDER = """\
+======================================================================
+Requirements & Delivery Document (Build {build}, in development)
+======================================================================
+
+The RDD for Build {build} is generated weekly from closed issues labeled
+``B{build}`` and will appear here once the first issues are closed.
+"""
+
+
+def _ensure_in_dev_rdd(app, config):
+    """Create a placeholder RDD for the in-dev build if none exists yet.
+
+    Sphinx drops toctree entries whose document does not exist, so this keeps
+    the "Latest In-Dev Software RDD" link on the releases page valid before the
+    first RDD is generated. rdd-gen.yml overwrites the placeholder.
+    """
+    rdd_dir = os.path.join(app.srcdir, 'releases', IN_DEV_BUILD)
+    rdd_path = os.path.join(rdd_dir, 'rdd.rst')
+    if not os.path.exists(rdd_path):
+        os.makedirs(rdd_dir, exist_ok=True)
+        with open(rdd_path, 'w', encoding='utf-8') as f:
+            f.write(_RDD_PLACEHOLDER.format(build=IN_DEV_BUILD))
+
+
+def setup(app):
+    app.connect('config-inited', _ensure_in_dev_rdd)
 
 
 # -- Project information -----------------------------------------------------
@@ -20,8 +57,8 @@
 project = 'NASA PDS Software'
 copyright = '2020-2026 California Institute of Technology'
 author = 'NASA Planetary Data System'
-release = 'B18'
-version = 'B18'
+release = 'B' + CURRENT_BUILD
+version = 'B' + CURRENT_BUILD
 
 
 # -- General configuration ---------------------------------------------------
