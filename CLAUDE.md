@@ -46,9 +46,7 @@ The `make github` target runs `make clean html` then copies `docs/build/html/` u
 ## Adding a New Build Release
 
 1. Create `docs/source/releases/<N>/` with `index.rst` (software catalog table) and optionally `rdd.rst`.
-2. Add it to `docs/source/releases/releases.rst` under "Past Releases" (or "Upcoming").
-3. Update `docs/source/index.rst` if the "Current Release" pointer should change.
-4. Update `current` and `in_dev` in `docs/source/builds.json`. `conf.py` (`release`/`version`) and `.github/workflows/rdd-gen.yml` both read it, and the Sphinx build creates a placeholder `rdd.rst` for the in-dev build so its link in `releases.rst` resolves.
+2. Update `current` and `in_dev` in `docs/source/builds.json`. This is the only place build numbers are set: `conf.py` reads it for `release`/`version`, the "Current Release" link in `index.rst`, the "Upcoming" entries and the "Past Releases" list in `releases.rst` (every `releases/<N>/index.rst` except the current and in-dev builds), and `.github/workflows/rdd-gen.yml` reads it for the build to generate. The Sphinx build also creates a placeholder `rdd.rst` for the in-dev build so its link resolves.
 
 ## RDD Generation
 

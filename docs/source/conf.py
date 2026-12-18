@@ -48,8 +48,36 @@ def _ensure_in_dev_rdd(app, config):
             f.write(_RDD_PLACEHOLDER.format(build=IN_DEV_BUILD))
 
 
+def _version_key(name):
+    return tuple(int(part) for part in name.split('.'))
+
+
+def _past_releases_toctree_entries(srcdir):
+    """Toctree entries for every released build except the current one."""
+    names = []
+    for entry in os.listdir(os.path.join(srcdir, 'releases')):
+        if (entry in (CURRENT_BUILD, IN_DEV_BUILD) or 'SNAPSHOT' in entry
+                or not os.path.exists(os.path.join(srcdir, 'releases', entry, 'index.rst'))):
+            continue
+        names.append(entry)
+    return '\n'.join('    %s <%s/index>' % (name, name)
+                     for name in sorted(names, key=_version_key))
+
+
+def _fill_build_tokens(app, docname, source):
+    """Replace build tokens in the pages whose toctrees cannot read variables."""
+    if docname not in ('index', 'releases/releases'):
+        return
+    text = source[0]
+    text = text.replace('{{current_build}}', CURRENT_BUILD)
+    text = text.replace('{{in_dev_build}}', IN_DEV_BUILD)
+    text = text.replace('{{past_releases}}', _past_releases_toctree_entries(app.srcdir))
+    source[0] = text
+
+
 def setup(app):
     app.connect('config-inited', _ensure_in_dev_rdd)
+    app.connect('source-read', _fill_build_tokens)
 
 
 # -- Project information -----------------------------------------------------
