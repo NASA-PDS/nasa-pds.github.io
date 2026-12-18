@@ -75,9 +75,50 @@ def _fill_build_tokens(app, docname, source):
     source[0] = text
 
 
+_REDIRECT_PAGE = """\
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Redirecting...</title>
+<meta http-equiv="refresh" content="0; url={target}">
+<link rel="canonical" href="{target}">
+</head>
+<body><p>Redirecting to <a href="{target}">{target}</a>.</p></body>
+</html>
+"""
+
+_ROADMAP_URL = 'https://github.com/orgs/NASA-PDS/projects/34/views/1'
+
+# releases/current/<page> redirects to releases/<build>/<page>.
+_CURRENT_REDIRECTS = {
+    'index.html': CURRENT_BUILD,
+    'plan.html': IN_DEV_BUILD,
+    'rdd.html': CURRENT_BUILD,
+}
+
+
+def _write_current_redirects(app, exception):
+    """Write releases/current/* redirect pages (Pages artifacts cannot hold symlinks)."""
+    if exception is not None:
+        return
+    # The in-dev build's plan page redirects to the roadmap project board.
+    plan_path = os.path.join(app.outdir, 'releases', IN_DEV_BUILD, 'plan.html')
+    if not os.path.exists(plan_path):
+        os.makedirs(os.path.dirname(plan_path), exist_ok=True)
+        with open(plan_path, 'w', encoding='utf-8') as f:
+            f.write(_REDIRECT_PAGE.format(target=_ROADMAP_URL))
+    out_dir = os.path.join(app.outdir, 'releases', 'current')
+    os.makedirs(out_dir, exist_ok=True)
+    for page, build in _CURRENT_REDIRECTS.items():
+        with open(os.path.join(out_dir, page), 'w', encoding='utf-8') as f:
+            f.write(_REDIRECT_PAGE.format(target='../%s/%s' % (build, page)))
+
+
 def setup(app):
     app.connect('config-inited', _ensure_in_dev_rdd)
     app.connect('source-read', _fill_build_tokens)
+    app.connect('build-finished', _write_current_redirects)
 
 
 # -- Project information -----------------------------------------------------
@@ -125,6 +166,10 @@ html_theme = 'sphinx_rtd_theme'
 # relative to this directory. They are copied after the builtin static files,
 # so a file named "default.css" will overwrite the builtin "default.css".
 html_static_path = ['_static']
+
+# Files copied as-is into the output root: release PDFs, redirect pages, and
+# legacy pages that have no Sphinx source.
+html_extra_path = ['_extra']
 
 # -- Read the docs config -------
 
