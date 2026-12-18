@@ -53,3 +53,4 @@ _site/
 # Sphinx stuff
 docs/build/
 
+.envrc
