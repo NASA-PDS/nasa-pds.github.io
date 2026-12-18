@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Requirements &amp; Delivery Document (Build 19, in development) &mdash; NASA PDS Software B18 documentation</title>
+  <title>Release Description Document (Build B19) &mdash; NASA PDS Software B18 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../_static/theme_overrides.css?v=6fa68f7b" />
@@ -48,7 +48,42 @@
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../18/index.html">Current Release</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../releases.html">Upcoming</a><ul class="current">
-<li class="toctree-l2 current"><a class="current reference internal" href="#">Latest In-Dev Software RDD (B19)</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Latest In-Dev Software RDD (B19)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#pds4-standards-and-information-model-changes">PDS4 Standards and Information Model Changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#software-changes">Software Changes</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#component-cloud-node-support">Component: Cloud Node Support</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#component-cloud-operations">Component: Cloud Operations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#component-cloud-platform-engineering">Component: Cloud Platform Engineering</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#component-cybersecurity">Component: Cybersecurity</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#component-data-upload-manager">Component: Data Upload Manager</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#component-deep-archive">Component: Deep Archive</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#component-devops">Component: Devops</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#component-doi-service">Component: DOI Service</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#component-integration-and-testing">Component: Integration And Testing</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#component-nucleus">Component: Nucleus</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#component-observability">Component: Observability</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#component-operations">Component: Operations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#component-pds4-information-model">Component: PDS4 Information Model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#component-pds4-viewer">Component: PDS4 Viewer</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#component-peppi">Component: Peppi</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#component-registry-tools">Component: Registry Tools</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#component-search-api">Component: Search API</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#component-system-engineering">Component: System Engineering</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#component-system-tools">Component: System Tools</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#component-validate">Component: Validate</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#component-web-content">Component: Web Content</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#component-web-design">Component: Web Design</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#component-web-dev">Component: Web Dev</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#other-coverage">Other Coverage</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#release-summary-metrics">Release Summary Metrics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#liens">Liens</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#engineering-node-software-catalog">Engineering Node Software Catalog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#installation-and-operation">Installation and Operation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#reference-documents">Reference documents</a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference external" href="https://github.com/orgs/NASA-PDS/projects/34/views/1">Near-Term Plans (B19)</a></li>
 </ul>
 </li>
@@ -91,7 +126,7 @@
   <ul class="wy-breadcrumbs">
       <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="../releases.html">Upcoming</a></li>
-      <li class="breadcrumb-item active">Requirements &amp; Delivery Document (Build 19, in development)</li>
+      <li class="breadcrumb-item active">Release Description Document (Build B19)</li>
       <li class="wy-breadcrumbs-aside">
               <a href="https://github.com/nasa-pds/nasa-pds.github.io/blob/main/docs/source/releases/19/rdd.rst" class="fa fa-github"> Edit on GitHub</a>
       </li>
@@ -101,10 +136,2707 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="requirements-delivery-document-build-19-in-development">
-<h1>Requirements &amp; Delivery Document (Build 19, in development)<a class="headerlink" href="#requirements-delivery-document-build-19-in-development" title="Link to this heading"></a></h1>
-<p>The RDD for Build 19 is generated weekly from closed issues labeled
-<code class="docutils literal notranslate"><span class="pre">B19</span></code> and will appear here once the first issues are closed.</p>
+  <section id="release-description-document-build-b19">
+<h1>Release Description Document (Build B19)<a class="headerlink" href="#release-description-document-build-b19" title="Link to this heading"></a></h1>
+<p>This release of the PDS4 System is intended as an operational release of the system components to date.
+The original plan for this release can be found here: <a class="reference external" href="https://nasa-pds.github.io/releases/19/plan.html">plan B19</a></p>
+<p>The following sections can be found in this document:</p>
+<div class="toctree-wrapper compound">
+</div>
+<section id="pds4-standards-and-information-model-changes">
+<h2>PDS4 Standards and Information Model Changes<a class="headerlink" href="#pds4-standards-and-information-model-changes" title="Link to this heading"></a></h2>
+<p>This section details the changes to the PDS4 Standards and Information Model approved by the PDS4 Change Control Board
+and implemented by the PDS within the latest build period.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Ref</p></th>
+<th class="head"><p>Title</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/pds4-information-model/issues/1037">pds4-information-model#1037</a></p></td>
+<td><p>CCB-63: International characters / Unicode support for names - IM Update</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/pds4-information-model/issues/1076">pds4-information-model#1076</a></p></td>
+<td><p>CCB-90: Add archival_to_native back pointer to reference_type</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/pds4-information-model/issues/1080">pds4-information-model#1080</a></p></td>
+<td><p>CCB-100: Modify Type_List_Area to allow one or more Type_List(s)</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/pds4-information-model/issues/1086">pds4-information-model#1086</a></p></td>
+<td><p>[documentation] CCB-63: International characters / Unicode support for names - DPH Update</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/pds4-information-model/issues/1088">pds4-information-model#1088</a></p></td>
+<td><p>CCB-92: Multi-Host Instruments</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/pds4-information-model/issues/1092">pds4-information-model#1092</a></p></td>
+<td><p>CCB-89: Incomplete set of Internal_Reference/reference_type in Product_Document</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/pds4-information-model/issues/1094">pds4-information-model#1094</a></p></td>
+<td><p>CCB-97: Product type not specified for Product Context</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/pds4-information-model/issues/1096">pds4-information-model#1096</a></p></td>
+<td><p>CCB-94: Add Modification_History to Ingest_LDD</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/pds4-information-model/issues/1101">pds4-information-model#1101</a></p></td>
+<td><p>[documentation] CCB-90: Add archival_to_native back pointer to reference_type #1076</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/pds4-information-model/issues/1102">pds4-information-model#1102</a></p></td>
+<td><p>[documentation] CCB-92: Multi-Host Instruments #1088</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/pds4-information-model/issues/1104">pds4-information-model#1104</a></p></td>
+<td><p>CCB-65: Modify description attribute to be required in Telescope and Facility Context Products</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="software-changes">
+<h2>Software Changes<a class="headerlink" href="#software-changes" title="Link to this heading"></a></h2>
+<p>For each software repository, the changes are listed in 2 categories:</p>
+<ul class="simple">
+<li><p>Planned Updates</p></li>
+<li><p>Other Updates</p></li>
+</ul>
+<p>The ‘Planned Updates’ are organized by ‘Themes’ (or ‘Release Themes’), which are defined in advance and approved by the
+PDS Software Working Group (see <a class="reference external" href="https://nasa-pds.github.io/releases/19/plan.html">Plan B19</a>).</p>
+<p>The ‘Other Updates’ occurs during the build cycle without being planned or attached to a theme. They are organized by
+types (bug, enhancements, requirements, tasks). Any updates that require a de-scope of planned tasks are reviewed by the
+PDS Software Working Group.</p>
+<p>The deliveries are validated by the development team and go through an additional Integration &amp; Test process, as
+applicable, as indicated by the <code class="docutils literal notranslate"><span class="pre">`Testing</span> <span class="pre">Status`</span></code> column in the tables below. There are 3 possible statuses for
+testing:</p>
+<ul class="simple">
+<li><p>🔵 Skip Testing - Testing is not needed for this ticket. These are determined at the discretion of the
+team based upon the technical or operational nature of the closed task.</p></li>
+<li><p>🟡 Testing Needed</p></li>
+<li><p>🟢 Testing Complete - Initial testing complete, and test cases/results documented.</p></li>
+</ul>
+<hr class="docutils" />
+<section id="component-cloud-node-support">
+<h3>Component: Cloud Node Support<a class="headerlink" href="#component-cloud-node-support" title="Link to this heading"></a></h3>
+<p><em>PDS cloud node engineering support, tenant onboarding, and migration</em></p>
+</section>
+<hr class="docutils" />
+<section id="component-cloud-operations">
+<h3>Component: Cloud Operations<a class="headerlink" href="#component-cloud-operations" title="Link to this heading"></a></h3>
+<p><em>Cloud operations, utilities, and authentication</em></p>
+<hr class="docutils" />
+<section id="cloud-ops">
+<h4>Cloud-ops<a class="headerlink" href="#cloud-ops" title="Link to this heading"></a></h4>
+<p><em>Planetary Data Cloud (PDC) Cloud Operations</em></p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/cloud-ops#readme">User Guide</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/cloud-ops">Github Repo</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/cloud-ops/issues">Issue Tracking</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/cloud-ops/tree/main/docs/requirements">Requirements</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/cloud-ops/releases/latest">Stable Release</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/cloud-ops/releases">Dev Release</a></p></td>
+</tr>
+</tbody>
+</table>
+<section id="planned-updates">
+<h5>Planned Updates<a class="headerlink" href="#planned-updates" title="Link to this heading"></a></h5>
+<section id="cloud-ops-34-complete-migration-of-atm-backup">
+<h6><a class="reference external" href="https://github.com/NASA-PDS/cloud-ops/issues/34">cloud-ops#34</a> Complete Migration of ATM Backup<a class="headerlink" href="#cloud-ops-34-complete-migration-of-atm-backup" title="Link to this heading"></a></h6>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Issue</p></th>
+<th class="head"><p>I&amp;T Status</p></th>
+<th class="head"><p>Priority / Bug Severity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/cloud-ops/issues/34">cloud-ops#34</a> Complete Migration of ATM Backup</p></td>
+<td><p>🔵</p></td>
+<td><p>unknown</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="cloud-ops-70-cloud-cost-monitoring-and-automated-budget-response">
+<h6><a class="reference external" href="https://github.com/NASA-PDS/cloud-ops/issues/70">cloud-ops#70</a> Cloud cost monitoring and automated budget response<a class="headerlink" href="#cloud-ops-70-cloud-cost-monitoring-and-automated-budget-response" title="Link to this heading"></a></h6>
+<blockquote>
+<div><p>No closed sub-issues identified for this theme in the current build yet. Click on the link in this section title for
+details.</p>
+</div></blockquote>
+</section>
+<section id="cloud-ops-71-capacity-guardrails-and-emergency-stop-for-abusive-traffic">
+<h6><a class="reference external" href="https://github.com/NASA-PDS/cloud-ops/issues/71">cloud-ops#71</a> Capacity guardrails and emergency stop for abusive traffic<a class="headerlink" href="#cloud-ops-71-capacity-guardrails-and-emergency-stop-for-abusive-traffic" title="Link to this heading"></a></h6>
+<blockquote>
+<div><p>No closed sub-issues identified for this theme in the current build yet. Click on the link in this section title for
+details.</p>
+</div></blockquote>
+</section>
+</section>
+</section>
+<hr class="docutils" />
+<section id="outlaw-tracker">
+<h4>Outlaw-tracker<a class="headerlink" href="#outlaw-tracker" title="Link to this heading"></a></h4>
+<p><em>Tracking known outlaws and suspicious activity across the codebase.</em></p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/outlaw-tracker#readme">User Guide</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/outlaw-tracker">Github Repo</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/outlaw-tracker/issues">Issue Tracking</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/outlaw-tracker/tree/main/docs/requirements">Requirements</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/outlaw-tracker/releases/latest">Stable Release</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/outlaw-tracker/releases">Dev Release</a></p></td>
+</tr>
+</tbody>
+</table>
+<section id="id7">
+<h5>Planned Updates<a class="headerlink" href="#id7" title="Link to this heading"></a></h5>
+<p>No planned updates realized for this build in this repository.</p>
+</section>
+<section id="other-updates">
+<h5>Other Updates<a class="headerlink" href="#other-updates" title="Link to this heading"></a></h5>
+<section id="bugs">
+<h6>Bugs<a class="headerlink" href="#bugs" title="Link to this heading"></a></h6>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Issue</p></th>
+<th class="head"><p>I&amp;T Status</p></th>
+<th class="head"><p>Priority / Bug Severity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/outlaw-tracker/issues/73">outlaw-tracker#73</a> [NASA-PDS/portal-drupal] PHP remote code execution vulnerabilities (CVE-2026-109618, CVE-2026-109619)</p></td>
+<td><p>🟡</p></td>
+<td><p>s.critical</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/outlaw-tracker/issues/74">outlaw-tracker#74</a> [NASA-PDS/registry-api] Fix docker image vulnerability found by AWS security hub</p></td>
+<td><p>🟡</p></td>
+<td><p>s.critical</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/outlaw-tracker/issues/86">outlaw-tracker#86</a> [NASA-PDS/portal-drupal] CVE-2026-132165: Drupal core unauthenticated RCE via install.php — actively exploited, CISA KEV due Nov 27 (CRITICAL)</p></td>
+<td><p>🟡</p></td>
+<td><p>s.critical</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/outlaw-tracker/issues/78">outlaw-tracker#78</a> [Science Cloud] Critical KEV vulnerabilities on 7 EC2 instances (test due 2026-10-29, prod due 2026-11-05)</p></td>
+<td><p>🟡</p></td>
+<td><p>s.critical</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/outlaw-tracker/issues/89">outlaw-tracker#89</a> Restrict registry API load balancer ingress to CloudFront and approved ranges</p></td>
+<td><p>🔵</p></td>
+<td><p>s.high</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/outlaw-tracker/issues/76">outlaw-tracker#76</a> [NASA-PDS/registry-sweepers] Critical KEV vulnerabilities in ECR image pds-registry-sweepers (prod, due 2026-11-05)</p></td>
+<td><p>🟡</p></td>
+<td><p>s.critical</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/outlaw-tracker/issues/77">outlaw-tracker#77</a> [NASA-PDS/nucleus] Critical KEV vulnerabilities in ECR image pds-nucleus-tools-java (test, due 2026-10-30)</p></td>
+<td><p>🟡</p></td>
+<td><p>s.critical</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/outlaw-tracker/issues/81">outlaw-tracker#81</a> [NASA-PDS/portal-drupal/] High Composer Vulnerabilities</p></td>
+<td><p>🟡</p></td>
+<td><p>unknown</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+</section>
+<hr class="docutils" />
+<section id="component-cloud-platform-engineering">
+<h3>Component: Cloud Platform Engineering<a class="headerlink" href="#component-cloud-platform-engineering" title="Link to this heading"></a></h3>
+<p><em>Planetary Data Cloud platform infrastructure and engineering</em></p>
+<hr class="docutils" />
+<section id="pdc-cds-infra">
+<h4>Pdc-cds-infra<a class="headerlink" href="#pdc-cds-infra" title="Link to this heading"></a></h4>
+<p><em>[private] Planetary Data Cloud (PDC) Core Data Services (CDS) Infrastructure-as-Code and other infrastructure-related resources.</em></p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/pdc-cds-infra#readme">User Guide</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/pdc-cds-infra">Github Repo</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/pdc-cds-infra/issues">Issue Tracking</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/pdc-cds-infra/tree/main/docs/requirements">Requirements</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/pdc-cds-infra/releases/latest">Stable Release</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/pdc-cds-infra/releases">Dev Release</a></p></td>
+</tr>
+</tbody>
+</table>
+<section id="id14">
+<h5>Planned Updates<a class="headerlink" href="#id14" title="Link to this heading"></a></h5>
+<section id="pdc-cds-infra-129-deploy-re-usable-email-service-for-prod-services-smtp-ses">
+<h6><a class="reference external" href="https://github.com/NASA-PDS/pdc-cds-infra/issues/129">pdc-cds-infra#129</a> Deploy Re-usable Email Service for PROD Services (SMTP SES)<a class="headerlink" href="#pdc-cds-infra-129-deploy-re-usable-email-service-for-prod-services-smtp-ses" title="Link to this heading"></a></h6>
+<blockquote>
+<div><p>No closed sub-issues identified for this theme in the current build yet. Click on the link in this section title for
+details.</p>
+</div></blockquote>
+</section>
+<section id="pdc-cds-infra-141-develop-and-maintain-reusable-terraform-modules-for-compute-ec2">
+<h6><a class="reference external" href="https://github.com/NASA-PDS/pdc-cds-infra/issues/141">pdc-cds-infra#141</a> Develop and maintain reusable Terraform modules for Compute (EC2)<a class="headerlink" href="#pdc-cds-infra-141-develop-and-maintain-reusable-terraform-modules-for-compute-ec2" title="Link to this heading"></a></h6>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Issue</p></th>
+<th class="head"><p>I&amp;T Status</p></th>
+<th class="head"><p>Priority / Bug Severity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/pdc-cds-infra/issues/141">pdc-cds-infra#141</a> Develop and maintain reusable Terraform modules for Compute (EC2)</p></td>
+<td><p>🔵</p></td>
+<td><p>unknown</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="pdc-cds-infra-154-pds-model-access-gateway-infrastructure-as-code">
+<h6><a class="reference external" href="https://github.com/NASA-PDS/pdc-cds-infra/issues/154">pdc-cds-infra#154</a> PDS Model Access Gateway Infrastructure as Code<a class="headerlink" href="#pdc-cds-infra-154-pds-model-access-gateway-infrastructure-as-code" title="Link to this heading"></a></h6>
+<blockquote>
+<div><p>No closed sub-issues identified for this theme in the current build yet. Click on the link in this section title for
+details.</p>
+</div></blockquote>
+</section>
+<section id="pdc-cds-infra-193-waf-bot-and-rate-protection-for-pds-web-api-and-download-traffic">
+<h6><a class="reference external" href="https://github.com/NASA-PDS/pdc-cds-infra/issues/193">pdc-cds-infra#193</a> WAF bot and rate protection for PDS web, API, and download traffic<a class="headerlink" href="#pdc-cds-infra-193-waf-bot-and-rate-protection-for-pds-web-api-and-download-traffic" title="Link to this heading"></a></h6>
+<blockquote>
+<div><p>No closed sub-issues identified for this theme in the current build yet. Click on the link in this section title for
+details.</p>
+</div></blockquote>
+</section>
+<section id="pdc-cds-infra-202-notification-service-core-event-bus-and-tenant-registry">
+<h6><a class="reference external" href="https://github.com/NASA-PDS/pdc-cds-infra/issues/202">pdc-cds-infra#202</a> Notification Service: core event bus and tenant registry<a class="headerlink" href="#pdc-cds-infra-202-notification-service-core-event-bus-and-tenant-registry" title="Link to this heading"></a></h6>
+<blockquote>
+<div><p>No closed sub-issues identified for this theme in the current build yet. Click on the link in this section title for
+details.</p>
+</div></blockquote>
+</section>
+<section id="pdc-cds-infra-203-notification-service-slack-and-email-delivery">
+<h6><a class="reference external" href="https://github.com/NASA-PDS/pdc-cds-infra/issues/203">pdc-cds-infra#203</a> Notification Service: Slack and email delivery<a class="headerlink" href="#pdc-cds-infra-203-notification-service-slack-and-email-delivery" title="Link to this heading"></a></h6>
+<blockquote>
+<div><p>No closed sub-issues identified for this theme in the current build yet. Click on the link in this section title for
+details.</p>
+</div></blockquote>
+</section>
+<section id="pdc-cds-infra-204-notification-service-o11y-alerting-from-opensearch-ui">
+<h6><a class="reference external" href="https://github.com/NASA-PDS/pdc-cds-infra/issues/204">pdc-cds-infra#204</a> Notification Service: o11y alerting from OpenSearch UI<a class="headerlink" href="#pdc-cds-infra-204-notification-service-o11y-alerting-from-opensearch-ui" title="Link to this heading"></a></h6>
+<blockquote>
+<div><p>No closed sub-issues identified for this theme in the current build yet. Click on the link in this section title for
+details.</p>
+</div></blockquote>
+</section>
+<section id="pdc-cds-infra-216-api-and-load-balancer-throttling-and-origin-lockdown">
+<h6><a class="reference external" href="https://github.com/NASA-PDS/pdc-cds-infra/issues/216">pdc-cds-infra#216</a> API and load balancer throttling and origin lockdown<a class="headerlink" href="#pdc-cds-infra-216-api-and-load-balancer-throttling-and-origin-lockdown" title="Link to this heading"></a></h6>
+<blockquote>
+<div><p>No closed sub-issues identified for this theme in the current build yet. Click on the link in this section title for
+details.</p>
+</div></blockquote>
+</section>
+<section id="pdc-cds-infra-223-notification-service-s3-data-integrity-alerts">
+<h6><a class="reference external" href="https://github.com/NASA-PDS/pdc-cds-infra/issues/223">pdc-cds-infra#223</a> Notification Service: S3 data integrity alerts<a class="headerlink" href="#pdc-cds-infra-223-notification-service-s3-data-integrity-alerts" title="Link to this heading"></a></h6>
+<blockquote>
+<div><p>No closed sub-issues identified for this theme in the current build yet. Click on the link in this section title for
+details.</p>
+</div></blockquote>
+</section>
+</section>
+<section id="id15">
+<h5>Other Updates<a class="headerlink" href="#id15" title="Link to this heading"></a></h5>
+<section id="id16">
+<h6>Requirements<a class="headerlink" href="#id16" title="Link to this heading"></a></h6>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Issue</p></th>
+<th class="head"><p>I&amp;T Status</p></th>
+<th class="head"><p>Priority / Bug Severity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/pdc-cds-infra/issues/121">pdc-cds-infra#121</a> As an operator, I want to manage an IP/subnet blocklist to block suspected bots without WAF access</p></td>
+<td><p>🔵</p></td>
+<td><p>p.must-have</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/pdc-cds-infra/issues/44">pdc-cds-infra#44</a> As a data engineer, I want CloudFront real-time logs enabled for pds-main distribution</p></td>
+<td><p>🟢</p></td>
+<td><p>p.must-have</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/pdc-cds-infra/issues/48">pdc-cds-infra#48</a> As a data engineer, I want CloudFront real-time logs integrated with OpenSearch with egress monitoring dashboards</p></td>
+<td><p>🟢</p></td>
+<td><p>p.must-have</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/pdc-cds-infra/issues/166">pdc-cds-infra#166</a> As a platform engineer, I want a Route 53 private hosted zone for internal service hostnames</p></td>
+<td><p>🟡</p></td>
+<td><p>p.must-have</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+<hr class="docutils" />
+<section id="pdc-tenant-infra">
+<h4>Pdc-tenant-infra<a class="headerlink" href="#pdc-tenant-infra" title="Link to this heading"></a></h4>
+<p><em>[private] Planetary Data Cloud (PDC) Tenant Infrastructure-as-Code and other infrastructure-related resources.</em></p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/pdc-tenant-infra#readme">User Guide</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/pdc-tenant-infra">Github Repo</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/pdc-tenant-infra/issues">Issue Tracking</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/pdc-tenant-infra/tree/main/docs/requirements">Requirements</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/pdc-tenant-infra/releases/latest">Stable Release</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/pdc-tenant-infra/releases">Dev Release</a></p></td>
+</tr>
+</tbody>
+</table>
+<section id="id23">
+<h5>Planned Updates<a class="headerlink" href="#id23" title="Link to this heading"></a></h5>
+<section id="pdc-tenant-infra-27-tenant-s3-bucket-baseline-archive-staged-support-ops-logs-admin">
+<h6><a class="reference external" href="https://github.com/NASA-PDS/pdc-tenant-infra/issues/27">pdc-tenant-infra#27</a> Tenant S3 Bucket Baseline: archive, staged, support, ops, logs, admin<a class="headerlink" href="#pdc-tenant-infra-27-tenant-s3-bucket-baseline-archive-staged-support-ops-logs-admin" title="Link to this heading"></a></h6>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Issue</p></th>
+<th class="head"><p>I&amp;T Status</p></th>
+<th class="head"><p>Level</p></th>
+<th class="head"><p>Priority / Bug Severity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/pdc-tenant-infra/issues/45">pdc-tenant-infra#45</a> As a cloud platform engineer, I want versioning enabled on all tenant buckets with bounded old-version retention</p></td>
+<td><p>🔵</p></td>
+<td><p>requirement</p></td>
+<td><p>p.must-have</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/pdc-tenant-infra/issues/46">pdc-tenant-infra#46</a> As a cloud platform engineer, I want S3 Object Lock (Governance, 90 days) on the tenant archive bucket</p></td>
+<td><p>🔵</p></td>
+<td><p>requirement</p></td>
+<td><p>p.must-have</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/pdc-tenant-infra/issues/47">pdc-tenant-infra#47</a> As a cloud platform engineer, I want a dedicated logs bucket in each tenant account that receives AWS resource logs and expires access logs after 90 days</p></td>
+<td><p>🔵</p></td>
+<td><p>requirement</p></td>
+<td><p>p.must-have</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/pdc-tenant-infra/issues/48">pdc-tenant-infra#48</a> As a cloud platform engineer, I want every tenant bucket created with encryption, Block Public Access and TLS-only access</p></td>
+<td><p>🔵</p></td>
+<td><p>requirement</p></td>
+<td><p>p.must-have</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/pdc-tenant-infra/issues/50">pdc-tenant-infra#50</a> As a cloud platform engineer, I want every tenant bucket tagged consistently and created in a standard region</p></td>
+<td><p>🔵</p></td>
+<td><p>requirement</p></td>
+<td><p>p.must-have</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/pdc-tenant-infra/issues/51">pdc-tenant-infra#51</a> As a cloud platform engineer, I want a Terraform remote-state bucket bootstrapped in each tenant account before the baseline buckets</p></td>
+<td><p>🔵</p></td>
+<td><p>requirement</p></td>
+<td><p>p.must-have</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="pdc-tenant-infra-54-separate-reusable-tenant-infrastructure-from-per-tenant-deployment-config">
+<h6><a class="reference external" href="https://github.com/NASA-PDS/pdc-tenant-infra/issues/54">pdc-tenant-infra#54</a> Separate reusable tenant infrastructure from per-tenant deployment config<a class="headerlink" href="#pdc-tenant-infra-54-separate-reusable-tenant-infrastructure-from-per-tenant-deployment-config" title="Link to this heading"></a></h6>
+<blockquote>
+<div><p>No closed sub-issues identified for this theme in the current build yet. Click on the link in this section title for
+details.</p>
+</div></blockquote>
+</section>
+<section id="pdc-tenant-infra-80-tenant-bucket-access-nucleus-cloudfront-and-node-access-grants">
+<h6><a class="reference external" href="https://github.com/NASA-PDS/pdc-tenant-infra/issues/80">pdc-tenant-infra#80</a> Tenant Bucket Access: Nucleus, CloudFront, and Node Access Grants<a class="headerlink" href="#pdc-tenant-infra-80-tenant-bucket-access-nucleus-cloudfront-and-node-access-grants" title="Link to this heading"></a></h6>
+<blockquote>
+<div><p>No closed sub-issues identified for this theme in the current build yet. Click on the link in this section title for
+details.</p>
+</div></blockquote>
+</section>
+</section>
+<section id="id24">
+<h5>Other Updates<a class="headerlink" href="#id24" title="Link to this heading"></a></h5>
+<section id="id25">
+<h6>Requirements<a class="headerlink" href="#id25" title="Link to this heading"></a></h6>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Issue</p></th>
+<th class="head"><p>I&amp;T Status</p></th>
+<th class="head"><p>Priority / Bug Severity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/pdc-tenant-infra/issues/72">pdc-tenant-infra#72</a> As a node operator, I want an S3 Inventory report of the tenant archive bucket delivered to the logs bucket and kept for 24 months</p></td>
+<td><p>🔵</p></td>
+<td><p>p.must-have</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/pdc-tenant-infra/issues/29">pdc-tenant-infra#29</a> As a cloud platform engineer, I want S3 server access logging enabled on the tenant archive bucket with partition-friendly key format</p></td>
+<td><p>🔵</p></td>
+<td><p>p.must-have</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/pdc-tenant-infra/issues/32">pdc-tenant-infra#32</a> As a cloud platform engineer, I want a lifecycle rule on all tenant buckets to abort incomplete multipart uploads</p></td>
+<td><p>🔵</p></td>
+<td><p>p.must-have</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/pdc-tenant-infra/issues/30">pdc-tenant-infra#30</a> As a cloud platform engineer, I want an S3 Intelligent-Tiering lifecycle policy on all non-backup, non-logs tenant buckets</p></td>
+<td><p>🔵</p></td>
+<td><p>p.must-have</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+<hr class="docutils" />
+<section id="pdc-tf-modules">
+<h4>Pdc-tf-modules<a class="headerlink" href="#pdc-tf-modules" title="Link to this heading"></a></h4>
+<p><em>PRIVATE REPO. PDS Terraform Modules.</em></p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/pdc-tf-modules#readme">User Guide</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/pdc-tf-modules">Github Repo</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/pdc-tf-modules/issues">Issue Tracking</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/pdc-tf-modules/tree/main/docs/requirements">Requirements</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/pdc-tf-modules/releases/latest">Stable Release</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/pdc-tf-modules/releases">Dev Release</a></p></td>
+</tr>
+</tbody>
+</table>
+<section id="id32">
+<h5>Planned Updates<a class="headerlink" href="#id32" title="Link to this heading"></a></h5>
+<p>No planned updates realized for this build in this repository.</p>
+</section>
+<section id="id33">
+<h5>Other Updates<a class="headerlink" href="#id33" title="Link to this heading"></a></h5>
+<section id="id34">
+<h6>Requirements<a class="headerlink" href="#id34" title="Link to this heading"></a></h6>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Issue</p></th>
+<th class="head"><p>I&amp;T Status</p></th>
+<th class="head"><p>Priority / Bug Severity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/pdc-tf-modules/issues/53">pdc-tf-modules#53</a> As a platform engineer whose dev account was destroyed, I want to have termination protection enabled for EC2s</p></td>
+<td><p>🟡</p></td>
+<td><p>p.should-have</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/pdc-tf-modules/issues/51">pdc-tf-modules#51</a> As a developer/operator, I want a reusable bastion host module so that I can securely access private EC2s within a VPC</p></td>
+<td><p>🟡</p></td>
+<td><p>p.must-have</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="enhancements">
+<h6>Enhancements<a class="headerlink" href="#enhancements" title="Link to this heading"></a></h6>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Issue</p></th>
+<th class="head"><p>I&amp;T Status</p></th>
+<th class="head"><p>Priority / Bug Severity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/pdc-tf-modules/issues/60">pdc-tf-modules#60</a> Redesign EC2 module without launch template for new components</p></td>
+<td><p>🔵</p></td>
+<td><p>p.should-have</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+</section>
+<hr class="docutils" />
+<section id="component-cybersecurity">
+<h3>Component: Cybersecurity<a class="headerlink" href="#component-cybersecurity" title="Link to this heading"></a></h3>
+<p><em>PDS cybersecurity authorization, compliance, and ATO planning</em></p>
+</section>
+<hr class="docutils" />
+<section id="component-data-upload-manager">
+<h3>Component: Data Upload Manager<a class="headerlink" href="#component-data-upload-manager" title="Link to this heading"></a></h3>
+<p><em>Data Upload Manager (DUM) for managing data uploads to PDC</em></p>
+<hr class="docutils" />
+<section id="data-upload-manager">
+<h4>Data-upload-manager<a class="headerlink" href="#data-upload-manager" title="Link to this heading"></a></h4>
+<p><em>Data Upload Manager (DUM) component for managing the interface for data uploads to the Planetary Data Cloud from Data Providers and PDS Nodes.</em></p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://nasa-pds.github.io/data-upload-manager">User Guide</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/data-upload-manager">Github Repo</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/data-upload-manager/issues">Issue Tracking</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/data-upload-manager/tree/main/docs/requirements">Requirements</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/data-upload-manager/releases/latest">Stable Release</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/data-upload-manager/releases">Dev Release</a></p></td>
+</tr>
+</tbody>
+</table>
+<section id="id41">
+<h5>Planned Updates<a class="headerlink" href="#id41" title="Link to this heading"></a></h5>
+<section id="data-upload-manager-391-onboard-remaining-nodes-to-upload-web-logs-via-dum">
+<h6><a class="reference external" href="https://github.com/NASA-PDS/data-upload-manager/issues/391">data-upload-manager#391</a> Onboard remaining nodes to upload web logs via DUM<a class="headerlink" href="#data-upload-manager-391-onboard-remaining-nodes-to-upload-web-logs-via-dum" title="Link to this heading"></a></h6>
+<blockquote>
+<div><p>No closed sub-issues identified for this theme in the current build yet. Click on the link in this section title for
+details.</p>
+</div></blockquote>
+</section>
+</section>
+<section id="id42">
+<h5>Other Updates<a class="headerlink" href="#id42" title="Link to this heading"></a></h5>
+<section id="id43">
+<h6>Bugs<a class="headerlink" href="#id43" title="Link to this heading"></a></h6>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Issue</p></th>
+<th class="head"><p>I&amp;T Status</p></th>
+<th class="head"><p>Priority / Bug Severity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/data-upload-manager/issues/390">data-upload-manager#390</a> DUM does not run correctly on Windows OS due to multiple compatibility issues</p></td>
+<td><p>🔵</p></td>
+<td><p>s.high</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/data-upload-manager/issues/410">data-upload-manager#410</a> DUM bucket map YAML lacks effective configuration management, causing weblog uploads to fail with HTTP 500</p></td>
+<td><p>🟡</p></td>
+<td><p>s.critical</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/data-upload-manager/issues/387">data-upload-manager#387</a> DUM does not upload weblogs on Windows OS</p></td>
+<td><p>🟢</p></td>
+<td><p>s.high</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/data-upload-manager/issues/392">data-upload-manager#392</a> Dry run actually ran when placed at the end of the command list</p></td>
+<td><p>🟢</p></td>
+<td><p>s.high</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/data-upload-manager/issues/384">data-upload-manager#384</a> Authorizer does not support multiple Cognito user groups per node ID</p></td>
+<td><p>🟡</p></td>
+<td><p>s.high</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id44">
+<h6>Requirements<a class="headerlink" href="#id44" title="Link to this heading"></a></h6>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Issue</p></th>
+<th class="head"><p>I&amp;T Status</p></th>
+<th class="head"><p>Priority / Bug Severity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/data-upload-manager/issues/412">data-upload-manager#412</a> As a PDS Operator, I want to smoke test weblog ingress after a DUM deployment</p></td>
+<td><p>🟡</p></td>
+<td><p>unknown</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/data-upload-manager/issues/399">data-upload-manager#399</a> As a PDS engineer, I want a REGIONAL DUM API Gateway to require a WAF web ACL, so that no API is deployed publicly without restricted access</p></td>
+<td><p>🟡</p></td>
+<td><p>p.should-have</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+</section>
+<hr class="docutils" />
+<section id="component-deep-archive">
+<h3>Component: Deep Archive<a class="headerlink" href="#component-deep-archive" title="Link to this heading"></a></h3>
+<p><em>PDS Open Archival Information System (OAIS) utilities for deep archive operations</em></p>
+<hr class="docutils" />
+<section id="deep-archive">
+<h4>Deep-archive<a class="headerlink" href="#deep-archive" title="Link to this heading"></a></h4>
+<p><em>PDS Open Archival Information System (OAIS) utilities, including Submission Information Package (SIP) and Archive Information Package (AIP) generators</em></p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://nasa-pds.github.io/deep-archive/">User Guide</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/deep-archive">Github Repo</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/deep-archive/issues">Issue Tracking</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/deep-archive/tree/main/docs/requirements">Requirements</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/deep-archive/releases/latest">Stable Release</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/deep-archive/releases">Dev Release</a></p></td>
+</tr>
+</tbody>
+</table>
+<section id="id51">
+<h5>Planned Updates<a class="headerlink" href="#id51" title="Link to this heading"></a></h5>
+<p>No planned updates realized for this build in this repository.</p>
+</section>
+<section id="id52">
+<h5>Other Updates<a class="headerlink" href="#id52" title="Link to this heading"></a></h5>
+<section id="id53">
+<h6>Bugs<a class="headerlink" href="#id53" title="Link to this heading"></a></h6>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Issue</p></th>
+<th class="head"><p>I&amp;T Status</p></th>
+<th class="head"><p>Priority / Bug Severity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/deep-archive/issues/258">deep-archive#258</a> pds-deep-registry-archive generates incomplete AIP/SIP for bundles that reference collections by LID only (no ref_lidvid_collection; finds 0 collections)</p></td>
+<td><p>🟡</p></td>
+<td><p>s.high</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/deep-archive/issues/260">deep-archive#260</a> pds-deep-registry-archive does not report invalid file references and checksums in the registry</p></td>
+<td><p>🟡</p></td>
+<td><p>s.medium</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+</section>
+<hr class="docutils" />
+<section id="component-devops">
+<h3>Component: Devops<a class="headerlink" href="#component-devops" title="Link to this heading"></a></h3>
+<p><em>DevOps tools, CI/CD pipelines, and automation infrastructure</em></p>
+<hr class="docutils" />
+<section id="ldd-gen-action">
+<h4>Ldd-gen-action<a class="headerlink" href="#ldd-gen-action" title="Link to this heading"></a></h4>
+<p><em>Do a “roundup” of a local data dictionary, a/k/a PDS-style continuous integration for local data dictionary</em></p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/ldd-gen-action#readme">User Guide</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/ldd-gen-action">Github Repo</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/ldd-gen-action/issues">Issue Tracking</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/ldd-gen-action/tree/main/docs/requirements">Requirements</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/ldd-gen-action/releases/latest">Stable Release</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/ldd-gen-action/releases">Dev Release</a></p></td>
+</tr>
+</tbody>
+</table>
+<section id="id60">
+<h5>Planned Updates<a class="headerlink" href="#id60" title="Link to this heading"></a></h5>
+<p>No planned updates realized for this build in this repository.</p>
+</section>
+<section id="id61">
+<h5>Other Updates<a class="headerlink" href="#id61" title="Link to this heading"></a></h5>
+<section id="id62">
+<h6>Bugs<a class="headerlink" href="#id62" title="Link to this heading"></a></h6>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Issue</p></th>
+<th class="head"><p>I&amp;T Status</p></th>
+<th class="head"><p>Priority / Bug Severity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/ldd-gen-action/issues/10">ldd-gen-action#10</a> validate 5.0.0 fails with UnsupportedClassVersionError due to Java version mismatch</p></td>
+<td><p>🟡</p></td>
+<td><p>s.critical</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+<hr class="docutils" />
+<section id="pdsen-maven-parent">
+<h4>Pdsen-maven-parent<a class="headerlink" href="#pdsen-maven-parent" title="Link to this heading"></a></h4>
+<p><em>PDS Engineering Node Maven Parent POM</em></p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/pdsen-maven-parent#readme">User Guide</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/pdsen-maven-parent">Github Repo</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/pdsen-maven-parent/issues">Issue Tracking</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/pdsen-maven-parent/tree/main/docs/requirements">Requirements</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/pdsen-maven-parent/releases/latest">Stable Release</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/pdsen-maven-parent/releases">Dev Release</a></p></td>
+</tr>
+</tbody>
+</table>
+<section id="id69">
+<h5>Planned Updates<a class="headerlink" href="#id69" title="Link to this heading"></a></h5>
+<p>No planned updates realized for this build in this repository.</p>
+</section>
+<section id="id70">
+<h5>Other Updates<a class="headerlink" href="#id70" title="Link to this heading"></a></h5>
+<section id="id71">
+<h6>Bugs<a class="headerlink" href="#id71" title="Link to this heading"></a></h6>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Issue</p></th>
+<th class="head"><p>I&amp;T Status</p></th>
+<th class="head"><p>Priority / Bug Severity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/pdsen-maven-parent/issues/69">pdsen-maven-parent#69</a> 401 error in stable builds requires manual build/push to sonatype</p></td>
+<td><p>🟡</p></td>
+<td><p>s.medium</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+<hr class="docutils" />
+<section id="roundup-action">
+<h4>Roundup-action<a class="headerlink" href="#roundup-action" title="Link to this heading"></a></h4>
+<p><em>Do a “roundup”, a/k/a PDS-style continuous integration and delivery</em></p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/roundup-action#readme">User Guide</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/roundup-action">Github Repo</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/roundup-action/issues">Issue Tracking</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/roundup-action/tree/main/docs/requirements">Requirements</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/roundup-action/releases/latest">Stable Release</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/roundup-action/releases">Dev Release</a></p></td>
+</tr>
+</tbody>
+</table>
+<section id="id78">
+<h5>Planned Updates<a class="headerlink" href="#id78" title="Link to this heading"></a></h5>
+<p>No planned updates realized for this build in this repository.</p>
+</section>
+<section id="id79">
+<h5>Other Updates<a class="headerlink" href="#id79" title="Link to this heading"></a></h5>
+<section id="id80">
+<h6>Requirements<a class="headerlink" href="#id80" title="Link to this heading"></a></h6>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Issue</p></th>
+<th class="head"><p>I&amp;T Status</p></th>
+<th class="head"><p>Priority / Bug Severity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/roundup-action/issues/182">roundup-action#182</a> Add Alpine edge community repo to support openjdk25 and other edge packages</p></td>
+<td><p>🟡</p></td>
+<td><p>p.should-have</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+</section>
+<hr class="docutils" />
+<section id="component-doi-service">
+<h3>Component: DOI Service<a class="headerlink" href="#component-doi-service" title="Link to this heading"></a></h3>
+<p><em>Digital Object Identifier (DOI) service for PDS data products</em></p>
+</section>
+<hr class="docutils" />
+<section id="component-integration-and-testing">
+<h3>Component: Integration And Testing<a class="headerlink" href="#component-integration-and-testing" title="Link to this heading"></a></h3>
+<p><em>Integration and testing infrastructure</em></p>
+</section>
+<hr class="docutils" />
+<section id="component-nucleus">
+<h3>Component: Nucleus<a class="headerlink" href="#component-nucleus" title="Link to this heading"></a></h3>
+<p><em>Nucleus workflow platform for planetary data processing</em></p>
+<hr class="docutils" />
+<section id="nucleus">
+<h4>Nucleus<a class="headerlink" href="#nucleus" title="Link to this heading"></a></h4>
+<p><em>Nucleus is a software platform used to create workflows for the Planetary Data (PDS).</em></p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://nasa-pds.github.io/nucleus">User Guide</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/nucleus">Github Repo</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/nucleus/issues">Issue Tracking</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/nucleus/tree/main/docs/requirements">Requirements</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/nucleus/releases/latest">Stable Release</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/nucleus/releases">Dev Release</a></p></td>
+</tr>
+</tbody>
+</table>
+<section id="id87">
+<h5>Planned Updates<a class="headerlink" href="#id87" title="Link to this heading"></a></h5>
+<section id="nucleus-178-design-and-implement-pds-common-logging-libraries-for-java-and-python">
+<h6><a class="reference external" href="https://github.com/NASA-PDS/nucleus/issues/178">nucleus#178</a> Design and Implement PDS Common Logging Libraries for Java and Python<a class="headerlink" href="#nucleus-178-design-and-implement-pds-common-logging-libraries-for-java-and-python" title="Link to this heading"></a></h6>
+<blockquote>
+<div><p>No closed sub-issues identified for this theme in the current build yet. Click on the link in this section title for
+details.</p>
+</div></blockquote>
+</section>
+<section id="nucleus-207-develop-naming-guideline-for-airflow-dags">
+<h6><a class="reference external" href="https://github.com/NASA-PDS/nucleus/issues/207">nucleus#207</a> Develop naming guideline for Airflow DAGs<a class="headerlink" href="#nucleus-207-develop-naming-guideline-for-airflow-dags" title="Link to this heading"></a></h6>
+<blockquote>
+<div><p>No closed sub-issues identified for this theme in the current build yet. Click on the link in this section title for
+details.</p>
+</div></blockquote>
+</section>
+<section id="nucleus-225-develop-and-implement-a-consistent-dag-naming-scheme-across-pds-nucleus-and-related-repositories">
+<h6><a class="reference external" href="https://github.com/NASA-PDS/nucleus/issues/225">nucleus#225</a> Develop and implement a consistent DAG naming scheme across PDS Nucleus and related repositories<a class="headerlink" href="#nucleus-225-develop-and-implement-a-consistent-dag-naming-scheme-across-pds-nucleus-and-related-repositories" title="Link to this heading"></a></h6>
+<blockquote>
+<div><p>No closed sub-issues identified for this theme in the current build yet. Click on the link in this section title for
+details.</p>
+</div></blockquote>
+</section>
+<section id="nucleus-231-optimize-nucleus-workflows-based-on-lroc-processing">
+<h6><a class="reference external" href="https://github.com/NASA-PDS/nucleus/issues/231">nucleus#231</a> Optimize Nucleus Workflows Based on LROC Processing<a class="headerlink" href="#nucleus-231-optimize-nucleus-workflows-based-on-lroc-processing" title="Link to this heading"></a></h6>
+<blockquote>
+<div><p>No closed sub-issues identified for this theme in the current build yet. Click on the link in this section title for
+details.</p>
+</div></blockquote>
+</section>
+</section>
+<section id="id88">
+<h5>Other Updates<a class="headerlink" href="#id88" title="Link to this heading"></a></h5>
+<section id="id89">
+<h6>Bugs<a class="headerlink" href="#id89" title="Link to this heading"></a></h6>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Issue</p></th>
+<th class="head"><p>I&amp;T Status</p></th>
+<th class="head"><p>Priority / Bug Severity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/nucleus/issues/222">nucleus#222</a> Nucleus Dev Test Env - Harvest ECS task fails with 404 fetching AWS container credentials</p></td>
+<td><p>🔵</p></td>
+<td><p>s.medium</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+</section>
+<hr class="docutils" />
+<section id="component-observability">
+<h3>Component: Observability<a class="headerlink" href="#component-observability" title="Link to this heading"></a></h3>
+<p><em>PDC Observability, web analytics tools and monitoring</em></p>
+<hr class="docutils" />
+<section id="o11y-cloudfront-batch">
+<h4>O11y-cloudfront-batch<a class="headerlink" href="#o11y-cloudfront-batch" title="Link to this heading"></a></h4>
+<p><em>None</em></p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://nasa-pds.github.io/web-analytics">User Guide</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/o11y-cloudfront-batch">Github Repo</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/o11y-cloudfront-batch/issues">Issue Tracking</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/o11y-cloudfront-batch/tree/main/docs/requirements">Requirements</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/o11y-cloudfront-batch/releases/latest">Stable Release</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/o11y-cloudfront-batch/releases">Dev Release</a></p></td>
+</tr>
+</tbody>
+</table>
+<section id="id96">
+<h5>Planned Updates<a class="headerlink" href="#id96" title="Link to this heading"></a></h5>
+<p>No planned updates realized for this build in this repository.</p>
+</section>
+<section id="id97">
+<h5>Other Updates<a class="headerlink" href="#id97" title="Link to this heading"></a></h5>
+<section id="id98">
+<h6>Bugs<a class="headerlink" href="#id98" title="Link to this heading"></a></h6>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Issue</p></th>
+<th class="head"><p>I&amp;T Status</p></th>
+<th class="head"><p>Priority / Bug Severity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/o11y-cloudfront-batch/issues/146">o11y-cloudfront-batch#146</a> OpenSearch production domain is out of disk and blocks indexing of web logs</p></td>
+<td><p>🟡</p></td>
+<td><p>s.critical</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/o11y-cloudfront-batch/issues/121">o11y-cloudfront-batch#121</a> Logstash EC2 Route53 record is not in a private hosted zone and should be removed</p></td>
+<td><p>🟡</p></td>
+<td><p>s.medium</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/o11y-cloudfront-batch/issues/107">o11y-cloudfront-batch#107</a> Logstash falls behind on log processing due to insufficient JVM heap</p></td>
+<td><p>🔵</p></td>
+<td><p>unknown</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id99">
+<h6>Requirements<a class="headerlink" href="#id99" title="Link to this heading"></a></h6>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Issue</p></th>
+<th class="head"><p>I&amp;T Status</p></th>
+<th class="head"><p>Priority / Bug Severity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/o11y-cloudfront-batch/issues/53">o11y-cloudfront-batch#53</a> As a user, I want to automatically deploy all cloudfront batch observability components</p></td>
+<td><p>🔵</p></td>
+<td><p>p.must-have</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/o11y-cloudfront-batch/issues/112">o11y-cloudfront-batch#112</a> As a Node Operator, I want to deploy with only specific PDS node pipelines enabled</p></td>
+<td><p>🟡</p></td>
+<td><p>p.should-have</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+<hr class="docutils" />
+<section id="o11y-platform">
+<h4>O11y-platform<a class="headerlink" href="#o11y-platform" title="Link to this heading"></a></h4>
+<p><em>Shared OpenSearch-backed Observability platform for the Planetary Data Cloud integrating web-analytics and real-time egress monitoring into an integrated system.</em></p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/o11y-platform#readme">User Guide</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/o11y-platform">Github Repo</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/o11y-platform/issues">Issue Tracking</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/o11y-platform/tree/main/docs/requirements">Requirements</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/o11y-platform/releases/latest">Stable Release</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/o11y-platform/releases">Dev Release</a></p></td>
+</tr>
+</tbody>
+</table>
+<section id="id106">
+<h5>Planned Updates<a class="headerlink" href="#id106" title="Link to this heading"></a></h5>
+<section id="o11y-platform-40-implement-and-deploy-observability-o11y-platform-stack">
+<h6><a class="reference external" href="https://github.com/NASA-PDS/o11y-platform/issues/40">o11y-platform#40</a> Implement and deploy observability (o11y) platform stack<a class="headerlink" href="#o11y-platform-40-implement-and-deploy-observability-o11y-platform-stack" title="Link to this heading"></a></h6>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Issue</p></th>
+<th class="head"><p>I&amp;T Status</p></th>
+<th class="head"><p>Priority / Bug Severity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/o11y-platform/issues/40">o11y-platform#40</a> Implement and deploy observability (o11y) platform stack</p></td>
+<td><p>🔵</p></td>
+<td><p>unknown</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="o11y-platform-43-private-dns-for-observability-platform-internal-hostnames">
+<h6><a class="reference external" href="https://github.com/NASA-PDS/o11y-platform/issues/43">o11y-platform#43</a> Private DNS for observability platform internal hostnames<a class="headerlink" href="#o11y-platform-43-private-dns-for-observability-platform-internal-hostnames" title="Link to this heading"></a></h6>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Issue</p></th>
+<th class="head"><p>I&amp;T Status</p></th>
+<th class="head"><p>Priority / Bug Severity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/o11y-platform/issues/43">o11y-platform#43</a> Private DNS for observability platform internal hostnames</p></td>
+<td><p>🔵</p></td>
+<td><p>unknown</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+</section>
+<hr class="docutils" />
+<section id="component-operations">
+<h3>Component: Operations<a class="headerlink" href="#component-operations" title="Link to this heading"></a></h3>
+<p><em>PDS Engineering Node operations and issue tracking</em></p>
+</section>
+<hr class="docutils" />
+<section id="component-pds4-information-model">
+<h3>Component: PDS4 Information Model<a class="headerlink" href="#component-pds4-information-model" title="Link to this heading"></a></h3>
+<p><em>PDS4 Information Model, ontology, and data dictionary tools</em></p>
+<hr class="docutils" />
+<section id="pds4-context-products">
+<h4>Pds4-context-products<a class="headerlink" href="#pds4-context-products" title="Link to this heading"></a></h4>
+<p><em>Repository for managing PDS4 Context Products</em></p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/pds4-context-products#readme">User Guide</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/pds4-context-products">Github Repo</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/pds4-context-products/issues">Issue Tracking</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/pds4-context-products/tree/main/docs/requirements">Requirements</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/pds4-context-products/releases/latest">Stable Release</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/pds4-context-products/releases">Dev Release</a></p></td>
+</tr>
+</tbody>
+</table>
+<section id="id113">
+<h5>Planned Updates<a class="headerlink" href="#id113" title="Link to this heading"></a></h5>
+<section id="pds4-context-products-101-consolidate-reserved-context-and-bundle-lids-into-github">
+<h6><a class="reference external" href="https://github.com/NASA-PDS/pds4-context-products/issues/101">pds4-context-products#101</a> Consolidate Reserved Context and Bundle LIDs into GitHub<a class="headerlink" href="#pds4-context-products-101-consolidate-reserved-context-and-bundle-lids-into-github" title="Link to this heading"></a></h6>
+<blockquote>
+<div><p>No closed sub-issues identified for this theme in the current build yet. Click on the link in this section title for
+details.</p>
+</div></blockquote>
+</section>
+</section>
+<section id="id114">
+<h5>Other Updates<a class="headerlink" href="#id114" title="Link to this heading"></a></h5>
+<section id="id115">
+<h6>Bugs<a class="headerlink" href="#id115" title="Link to this heading"></a></h6>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Issue</p></th>
+<th class="head"><p>I&amp;T Status</p></th>
+<th class="head"><p>Priority / Bug Severity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/pds4-context-products/issues/130">pds4-context-products#130</a> Many context products do not belong to any collection</p></td>
+<td><p>🔵</p></td>
+<td><p>s.low</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+<hr class="docutils" />
+<section id="pds4-information-model">
+<h4>Pds4-information-model<a class="headerlink" href="#pds4-information-model" title="Link to this heading"></a></h4>
+<p><em>The software tools and data necessary for generating the Information Model including PDS4 ontology, data, and information model.</em></p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://nasa-pds.github.io/pds4-information-model/">User Guide</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/pds4-information-model">Github Repo</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/pds4-information-model/issues">Issue Tracking</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/pds4-information-model/tree/main/docs/requirements">Requirements</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/pds4-information-model/releases/latest">Stable Release</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/pds4-information-model/releases">Dev Release</a></p></td>
+</tr>
+</tbody>
+</table>
+<section id="id122">
+<h5>Planned Updates<a class="headerlink" href="#id122" title="Link to this heading"></a></h5>
+<section id="pds4-information-model-1017-b18-standards-documents-updates">
+<h6><a class="reference external" href="https://github.com/NASA-PDS/pds4-information-model/issues/1017">pds4-information-model#1017</a> B18 Standards Documents Updates<a class="headerlink" href="#pds4-information-model-1017-b18-standards-documents-updates" title="Link to this heading"></a></h6>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Issue</p></th>
+<th class="head"><p>I&amp;T Status</p></th>
+<th class="head"><p>Level</p></th>
+<th class="head"><p>Priority / Bug Severity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/pds4-information-model/issues/1102">pds4-information-model#1102</a> [documentation] CCB-92: Multi-Host Instruments #1088</p></td>
+<td><p>🟡</p></td>
+<td><p>requirement</p></td>
+<td><p>p.must-have</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/pds4-information-model/issues/1101">pds4-information-model#1101</a> [documentation] CCB-90: Add archival_to_native back pointer to reference_type #1076</p></td>
+<td><p>🟡</p></td>
+<td><p>requirement</p></td>
+<td><p>p.must-have</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/pds4-information-model/issues/1086">pds4-information-model#1086</a> [documentation] CCB-63: International characters / Unicode support for names - DPH Update</p></td>
+<td><p>🟡</p></td>
+<td><p>requirement</p></td>
+<td><p>p.must-have</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="pds4-information-model-1026-complete-v1-0-of-ops-ldd">
+<h6><a class="reference external" href="https://github.com/NASA-PDS/pds4-information-model/issues/1026">pds4-information-model#1026</a> Complete v1.0 of OPS LDD<a class="headerlink" href="#pds4-information-model-1026-complete-v1-0-of-ops-ldd" title="Link to this heading"></a></h6>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Issue</p></th>
+<th class="head"><p>I&amp;T Status</p></th>
+<th class="head"><p>Priority / Bug Severity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/pds4-information-model/issues/1026">pds4-information-model#1026</a> Complete v1.0 of OPS LDD</p></td>
+<td><p>🔵</p></td>
+<td><p>unknown</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="pds4-information-model-1112-b19-information-model-scr-implementation-and-lddtool-updates">
+<h6><a class="reference external" href="https://github.com/NASA-PDS/pds4-information-model/issues/1112">pds4-information-model#1112</a> B19 Information Model SCR Implementation and LDDTool Updates<a class="headerlink" href="#pds4-information-model-1112-b19-information-model-scr-implementation-and-lddtool-updates" title="Link to this heading"></a></h6>
+<blockquote>
+<div><p>No closed sub-issues identified for this theme in the current build yet. Click on the link in this section title for
+details.</p>
+</div></blockquote>
+</section>
+<section id="pds4-information-model-1113-b19-scr-freeze">
+<h6><a class="reference external" href="https://github.com/NASA-PDS/pds4-information-model/issues/1113">pds4-information-model#1113</a> B19 SCR Freeze<a class="headerlink" href="#pds4-information-model-1113-b19-scr-freeze" title="Link to this heading"></a></h6>
+<blockquote>
+<div><p>No closed sub-issues identified for this theme in the current build yet. Click on the link in this section title for
+details.</p>
+</div></blockquote>
+</section>
+<section id="pds4-information-model-1114-b19-information-model-delivery-to-i-t">
+<h6><a class="reference external" href="https://github.com/NASA-PDS/pds4-information-model/issues/1114">pds4-information-model#1114</a> B19 Information Model Delivery to I&amp;T<a class="headerlink" href="#pds4-information-model-1114-b19-information-model-delivery-to-i-t" title="Link to this heading"></a></h6>
+<blockquote>
+<div><p>No closed sub-issues identified for this theme in the current build yet. Click on the link in this section title for
+details.</p>
+</div></blockquote>
+</section>
+<section id="pds4-information-model-1115-b19-standards-documents-updates">
+<h6><a class="reference external" href="https://github.com/NASA-PDS/pds4-information-model/issues/1115">pds4-information-model#1115</a> B19 Standards Documents Updates<a class="headerlink" href="#pds4-information-model-1115-b19-standards-documents-updates" title="Link to this heading"></a></h6>
+<blockquote>
+<div><p>No closed sub-issues identified for this theme in the current build yet. Click on the link in this section title for
+details.</p>
+</div></blockquote>
+</section>
+<section id="pds4-information-model-1117-generate-the-pds4-data-dictionary-documentation-site-with-lddtool-without-oxygen">
+<h6><a class="reference external" href="https://github.com/NASA-PDS/pds4-information-model/issues/1117">pds4-information-model#1117</a> Generate the PDS4 Data Dictionary documentation site with LDDTool without Oxygen<a class="headerlink" href="#pds4-information-model-1117-generate-the-pds4-data-dictionary-documentation-site-with-lddtool-without-oxygen" title="Link to this heading"></a></h6>
+<blockquote>
+<div><p>No closed sub-issues identified for this theme in the current build yet. Click on the link in this section title for
+details.</p>
+</div></blockquote>
+</section>
+</section>
+<section id="id123">
+<h5>Other Updates<a class="headerlink" href="#id123" title="Link to this heading"></a></h5>
+<section id="id124">
+<h6>Requirements<a class="headerlink" href="#id124" title="Link to this heading"></a></h6>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Issue</p></th>
+<th class="head"><p>I&amp;T Status</p></th>
+<th class="head"><p>Priority / Bug Severity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/pds4-information-model/issues/1096">pds4-information-model#1096</a> CCB-94: Add Modification_History to Ingest_LDD</p></td>
+<td><p>🟡</p></td>
+<td><p>p.must-have</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/pds4-information-model/issues/1037">pds4-information-model#1037</a> CCB-63: International characters / Unicode support for names - IM Update</p></td>
+<td><p>🟢</p></td>
+<td><p>p.must-have</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/pds4-information-model/issues/1076">pds4-information-model#1076</a> CCB-90: Add archival_to_native back pointer to reference_type</p></td>
+<td><p>🟢</p></td>
+<td><p>p.must-have</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/pds4-information-model/issues/1094">pds4-information-model#1094</a> CCB-97: Product type not specified for Product Context</p></td>
+<td><p>🟢</p></td>
+<td><p>p.must-have</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id125">
+<h6>Enhancements<a class="headerlink" href="#id125" title="Link to this heading"></a></h6>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Issue</p></th>
+<th class="head"><p>I&amp;T Status</p></th>
+<th class="head"><p>Priority / Bug Severity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/pds4-information-model/issues/1098">pds4-information-model#1098</a> [namespace-registry] add new namespace ro_miro</p></td>
+<td><p>🔵</p></td>
+<td><p>p.must-have</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/pds4-information-model/issues/1079">pds4-information-model#1079</a> [namespace-registry] add new namespace di</p></td>
+<td><p>🔵</p></td>
+<td><p>p.must-have</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/pds4-information-model/issues/1109">pds4-information-model#1109</a> [namespace-registry] add new namespace samp</p></td>
+<td><p>🔵</p></td>
+<td><p>p.must-have</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/pds4-information-model/issues/1097">pds4-information-model#1097</a> [namespace-registry] add new namespace ro_alice</p></td>
+<td><p>🔵</p></td>
+<td><p>p.must-have</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+</section>
+<hr class="docutils" />
+<section id="component-pds4-viewer">
+<h3>Component: PDS4 Viewer<a class="headerlink" href="#component-pds4-viewer" title="Link to this heading"></a></h3>
+<p><em>Tools for viewing and visualizing PDS4 data products</em></p>
+<hr class="docutils" />
+<section id="pds4-jparser">
+<h4>Pds4-jparser<a class="headerlink" href="#pds4-jparser" title="Link to this heading"></a></h4>
+<p><em>Java Library providing APIs for parsing and exporting information on PDS4 products, including table and image objects to various formats including CSV, PNG, VICAR, FITs, etc.</em></p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://nasa-pds.github.io/pds4-jparser/">User Guide</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/pds4-jparser">Github Repo</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/pds4-jparser/issues">Issue Tracking</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/pds4-jparser/tree/main/docs/requirements">Requirements</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/pds4-jparser/releases/latest">Stable Release</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/pds4-jparser/releases">Dev Release</a></p></td>
+</tr>
+</tbody>
+</table>
+<section id="id132">
+<h5>Planned Updates<a class="headerlink" href="#id132" title="Link to this heading"></a></h5>
+<p>No planned updates realized for this build in this repository.</p>
+</section>
+<section id="id133">
+<h5>Other Updates<a class="headerlink" href="#id133" title="Link to this heading"></a></h5>
+<section id="id134">
+<h6>Bugs<a class="headerlink" href="#id134" title="Link to this heading"></a></h6>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Issue</p></th>
+<th class="head"><p>I&amp;T Status</p></th>
+<th class="head"><p>Priority / Bug Severity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/pds4-jparser/issues/230">pds4-jparser#230</a> Memory mappings retained after ByteWiseFileAccessor.close() prevent temporary directory cleanup on NFS</p></td>
+<td><p>🟡</p></td>
+<td><p>s.low</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/pds4-jparser/issues/52">pds4-jparser#52</a> Fix code scanning alert - Resolving XML external entity in user-controlled data</p></td>
+<td><p>🟡</p></td>
+<td><p>s.low</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id135">
+<h6>Enhancements<a class="headerlink" href="#id135" title="Link to this heading"></a></h6>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Issue</p></th>
+<th class="head"><p>I&amp;T Status</p></th>
+<th class="head"><p>Priority / Bug Severity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/pds4-jparser/issues/15">pds4-jparser#15</a> Upgrade JAXB per AccessInjector WARNING from previous errors</p></td>
+<td><p>🟡</p></td>
+<td><p>p.could-have</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/pds4-jparser/issues/98">pds4-jparser#98</a> Fix code scanning alert - Comparison of narrow type with wide type in loop condition</p></td>
+<td><p>🟡</p></td>
+<td><p>p.should-have</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+</section>
+<hr class="docutils" />
+<section id="component-peppi">
+<h3>Component: Peppi<a class="headerlink" href="#component-peppi" title="Link to this heading"></a></h3>
+<p><em>Planetary Data Explorer Python (PEPPi) client library</em></p>
+</section>
+<hr class="docutils" />
+<section id="component-registry-tools">
+<h3>Component: Registry Tools<a class="headerlink" href="#component-registry-tools" title="Link to this heading"></a></h3>
+<p><em>PDS Registry backend services and data loading tools</em></p>
+<hr class="docutils" />
+<section id="registry">
+<h4>Registry<a class="headerlink" href="#registry" title="Link to this heading"></a></h4>
+<p><em>PDS Registry provides service and software application necessary for tracking, searching, auditing, locating, and maintaining artifacts within the system. These artifacts can range from data files and label files, schemas, dictionary definitions for objects and elements, services, etc.</em></p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://nasa-pds.github.io/registry">User Guide</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/registry">Github Repo</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/registry/issues">Issue Tracking</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/registry/tree/main/docs/requirements">Requirements</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/registry/releases/latest">Stable Release</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/registry/releases">Dev Release</a></p></td>
+</tr>
+</tbody>
+</table>
+<section id="id142">
+<h5>Planned Updates<a class="headerlink" href="#id142" title="Link to this heading"></a></h5>
+<section id="registry-517-integrate-registry-sub-components-with-new-managed-opensearch">
+<h6><a class="reference external" href="https://github.com/NASA-PDS/registry/issues/517">registry#517</a> Integrate Registry sub-components with New Managed Opensearch<a class="headerlink" href="#registry-517-integrate-registry-sub-components-with-new-managed-opensearch" title="Link to this heading"></a></h6>
+<blockquote>
+<div><p>No closed sub-issues identified for this theme in the current build yet. Click on the link in this section title for
+details.</p>
+</div></blockquote>
+</section>
+<section id="registry-607-update-registry-components-to-support-the-new-ops-ldd">
+<h6><a class="reference external" href="https://github.com/NASA-PDS/registry/issues/607">registry#607</a> Update Registry components to support the new OPS LDD<a class="headerlink" href="#registry-607-update-registry-components-to-support-the-new-ops-ldd" title="Link to this heading"></a></h6>
+<blockquote>
+<div><p>No closed sub-issues identified for this theme in the current build yet. Click on the link in this section title for
+details.</p>
+</div></blockquote>
+</section>
+<section id="registry-609-audit-registry-for-data-issues-affecting-fidelity-of-the-registry-report-card-and-remaining-work-per-node">
+<h6><a class="reference external" href="https://github.com/NASA-PDS/registry/issues/609">registry#609</a> Audit registry for data issues affecting fidelity of the registry (report card and remaining work per node)<a class="headerlink" href="#registry-609-audit-registry-for-data-issues-affecting-fidelity-of-the-registry-report-card-and-remaining-work-per-node" title="Link to this heading"></a></h6>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Issue</p></th>
+<th class="head"><p>I&amp;T Status</p></th>
+<th class="head"><p>Level</p></th>
+<th class="head"><p>Priority / Bug Severity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/registry/issues/615">registry#615</a> GEO: resolve version and inventory mismatches that leave 1,324 products without ancestry</p></td>
+<td><p>🟡</p></td>
+<td><p>bug</p></td>
+<td><p>s.medium</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="registry-620-enable-continuous-deployment-to-dev-venue-for-registry-components">
+<h6><a class="reference external" href="https://github.com/NASA-PDS/registry/issues/620">registry#620</a> Enable continuous deployment to Dev venue for registry components<a class="headerlink" href="#registry-620-enable-continuous-deployment-to-dev-venue-for-registry-components" title="Link to this heading"></a></h6>
+<blockquote>
+<div><p>No closed sub-issues identified for this theme in the current build yet. Click on the link in this section title for
+details.</p>
+</div></blockquote>
+</section>
+</section>
+<section id="id143">
+<h5>Other Updates<a class="headerlink" href="#id143" title="Link to this heading"></a></h5>
+<section id="id144">
+<h6>Bugs<a class="headerlink" href="#id144" title="Link to this heading"></a></h6>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Issue</p></th>
+<th class="head"><p>I&amp;T Status</p></th>
+<th class="head"><p>Priority / Bug Severity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/registry/issues/608">registry#608</a> ATM registry index mapping lacks alternate_ids and _package_id</p></td>
+<td><p>🟡</p></td>
+<td><p>s.critical</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/registry/issues/630">registry#630</a> Clean up <a class="reference external" href="urn:nasa:pds:mars2020_mission">urn:nasa:pds:mars2020_mission</a> bundle versions from the registry</p></td>
+<td><p>🟡</p></td>
+<td><p>s.medium</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/registry/issues/582">registry#582</a> Members missing in collections seen from API for <cite>urn:nasa:pds:lp-er-calibrated</cite> collections</p></td>
+<td><p>🟡</p></td>
+<td><p>s.high</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+<hr class="docutils" />
+<section id="registry-api">
+<h4>Registry-api<a class="headerlink" href="#registry-api" title="Link to this heading"></a></h4>
+<p><em>Web API service for the PDS Registry, providing the implementation of the PDS Search API (https://github.com/nasa-pds/pds-api) for the PDS Registry.</em></p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://nasa-pds.github.io/pds-api">User Guide</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/registry-api">Github Repo</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/registry-api/issues">Issue Tracking</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/registry-api/tree/main/docs/requirements">Requirements</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/registry-api/releases/latest">Stable Release</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/registry-api/releases">Dev Release</a></p></td>
+</tr>
+</tbody>
+</table>
+<section id="id151">
+<h5>Planned Updates<a class="headerlink" href="#id151" title="Link to this heading"></a></h5>
+<section id="registry-api-768-complete-transition-to-full-structured-xml-metadata-in-registry">
+<h6><a class="reference external" href="https://github.com/NASA-PDS/registry-api/issues/768">registry-api#768</a> Complete Transition to Full Structured XML Metadata in Registry<a class="headerlink" href="#registry-api-768-complete-transition-to-full-structured-xml-metadata-in-registry" title="Link to this heading"></a></h6>
+<blockquote>
+<div><p>No closed sub-issues identified for this theme in the current build yet. Click on the link in this section title for
+details.</p>
+</div></blockquote>
+</section>
+</section>
+<section id="id152">
+<h5>Other Updates<a class="headerlink" href="#id152" title="Link to this heading"></a></h5>
+<section id="id153">
+<h6>Bugs<a class="headerlink" href="#id153" title="Link to this heading"></a></h6>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Issue</p></th>
+<th class="head"><p>I&amp;T Status</p></th>
+<th class="head"><p>Priority / Bug Severity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/registry-api/issues/832">registry-api#832</a> Registry API productList fetches blob fields into heap causing OOM crash loop in ECS</p></td>
+<td><p>🟡</p></td>
+<td><p>s.critical</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/registry-api/issues/830">registry-api#830</a> Received 503 errors from the API in production</p></td>
+<td><p>🟡</p></td>
+<td><p>s.high</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/registry-api/issues/829">registry-api#829</a> Collection /members endpoint does not return complete member count for <cite>mars2020_navcam_ops_stereo:data</cite> collection</p></td>
+<td><p>🟢</p></td>
+<td><p>s.high</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/registry-api/issues/860">registry-api#860</a> Registry API returns 500 error on any request since 11/27/2026</p></td>
+<td><p>🟡</p></td>
+<td><p>s.critical</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/registry-api/issues/788">registry-api#788</a> Products endpoint returns multiple versions of the same LID in a single query</p></td>
+<td><p>🟢</p></td>
+<td><p>s.high</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id154">
+<h6>Requirements<a class="headerlink" href="#id154" title="Link to this heading"></a></h6>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Issue</p></th>
+<th class="head"><p>I&amp;T Status</p></th>
+<th class="head"><p>Priority / Bug Severity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/registry-api/issues/759">registry-api#759</a> As a developer, I want to run the integration tests locally and have github actions do it</p></td>
+<td><p>🔵</p></td>
+<td><p>p.must-have</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+<hr class="docutils" />
+<section id="registry-legacy-solr">
+<h4>Registry-legacy-solr<a class="headerlink" href="#registry-legacy-solr" title="Link to this heading"></a></h4>
+<p><em>Legacy Registry Software components leveraging Apache Solr. Includes Legacy Harvest Tool, Registry Manager, PDS3 Catalog Tool, and Search Core library. These components provide the capabilities for loading PDS3 and PDS4 data into the Legacy Solr Registry, driving the PDS keyword search.</em></p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/registry-legacy-solr#readme">User Guide</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/registry-legacy-solr">Github Repo</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/registry-legacy-solr/issues">Issue Tracking</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/registry-legacy-solr/tree/main/docs/requirements">Requirements</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/registry-legacy-solr/releases/latest">Stable Release</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/registry-legacy-solr/releases">Dev Release</a></p></td>
+</tr>
+</tbody>
+</table>
+<section id="id161">
+<h5>Planned Updates<a class="headerlink" href="#id161" title="Link to this heading"></a></h5>
+<section id="registry-legacy-solr-301-improve-keyword-search-results-with-context-product-metadata-and-safer-operations">
+<h6><a class="reference external" href="https://github.com/NASA-PDS/registry-legacy-solr/issues/301">registry-legacy-solr#301</a> Improve keyword search results with context product metadata and safer operations<a class="headerlink" href="#registry-legacy-solr-301-improve-keyword-search-results-with-context-product-metadata-and-safer-operations" title="Link to this heading"></a></h6>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Issue</p></th>
+<th class="head"><p>I&amp;T Status</p></th>
+<th class="head"><p>Level</p></th>
+<th class="head"><p>Priority / Bug Severity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/registry-legacy-solr/issues/293">registry-legacy-solr#293</a> Keyword search handler does not search the text field, giving different results than archive-filter</p></td>
+<td><p>🟡</p></td>
+<td><p>bug</p></td>
+<td><p>s.medium</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/registry-legacy-solr/issues/261">registry-legacy-solr#261</a> archive-filter collapse returns older version when text query only matches older version of same LID</p></td>
+<td><p>🟡</p></td>
+<td><p>bug</p></td>
+<td><p>s.medium</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/registry-legacy-solr/issues/296">registry-legacy-solr#296</a> As a node operator, I want to upgrade and restore the Legacy Solr Registry without reloading all data</p></td>
+<td><p>🟡</p></td>
+<td><p>requirement</p></td>
+<td><p>p.should-have</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/registry-legacy-solr/issues/299">registry-legacy-solr#299</a> As a user, I want harvest to take names, types and aliases from registered context products, so that keyword search finds products by any known name</p></td>
+<td><p>🟡</p></td>
+<td><p>requirement</p></td>
+<td><p>p.should-have</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/registry-legacy-solr/issues/300">registry-legacy-solr#300</a> As a user, I want keyword search to match and boost context-product aliases</p></td>
+<td><p>🟡</p></td>
+<td><p>requirement</p></td>
+<td><p>p.must-have</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/registry-legacy-solr/issues/307">registry-legacy-solr#307</a> As a user, I want keyword search to recognize LIDs and LIDVIDs, so that I can find a bundle, collection or document from its identifier</p></td>
+<td><p>🟡</p></td>
+<td><p>requirement</p></td>
+<td><p>p.must-have</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="id162">
+<h5>Other Updates<a class="headerlink" href="#id162" title="Link to this heading"></a></h5>
+<section id="id163">
+<h6>Bugs<a class="headerlink" href="#id163" title="Link to this heading"></a></h6>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Issue</p></th>
+<th class="head"><p>I&amp;T Status</p></th>
+<th class="head"><p>Priority / Bug Severity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/registry-legacy-solr/issues/286">registry-legacy-solr#286</a> ESA PSA sync missing collections for <a class="reference external" href="urn:esa:psa:em16_tgo_cas">urn:esa:psa:em16_tgo_cas</a> (and possibly others)</p></td>
+<td><p>🔵</p></td>
+<td><p>s.medium</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/registry-legacy-solr/issues/292">registry-legacy-solr#292</a> (Bad) PSA XML labels are not processable by Harvest due to missing <cite>inventory reference_type</cite></p></td>
+<td><p>🟡</p></td>
+<td><p>s.medium</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id164">
+<h6>Requirements<a class="headerlink" href="#id164" title="Link to this heading"></a></h6>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Issue</p></th>
+<th class="head"><p>I&amp;T Status</p></th>
+<th class="head"><p>Priority / Bug Severity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/registry-legacy-solr/issues/318">registry-legacy-solr#318</a> As a data user, I want keyword search to understand synonyms for science facets so that I can find products with my own wording</p></td>
+<td><p>🟡</p></td>
+<td><p>p.should-have</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/registry-legacy-solr/issues/315">registry-legacy-solr#315</a> As a registry operator, I want to install a release and upgrade the registry with one script</p></td>
+<td><p>🟡</p></td>
+<td><p>p.should-have</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/registry-legacy-solr/issues/317">registry-legacy-solr#317</a> As a data user, I want to search by Science_Facets values so that I can find products by what the data is about</p></td>
+<td><p>🟡</p></td>
+<td><p>p.should-have</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+<hr class="docutils" />
+<section id="registry-loader">
+<h4>Registry-loader<a class="headerlink" href="#registry-loader" title="Link to this heading"></a></h4>
+<p><a href="#id165"><span class="problematic" id="id166">*</span></a>Tools used to load and update data in the registry, currently harvest and registry manager package in a docker image. *</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/registry-loader#readme">User Guide</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/registry-loader">Github Repo</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/registry-loader/issues">Issue Tracking</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/registry-loader/tree/main/docs/requirements">Requirements</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/registry-loader/releases/latest">Stable Release</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/registry-loader/releases">Dev Release</a></p></td>
+</tr>
+</tbody>
+</table>
+<section id="id173">
+<h5>Planned Updates<a class="headerlink" href="#id173" title="Link to this heading"></a></h5>
+<p>No planned updates realized for this build in this repository.</p>
+</section>
+<section id="id174">
+<h5>Other Updates<a class="headerlink" href="#id174" title="Link to this heading"></a></h5>
+<section id="id175">
+<h6>Bugs<a class="headerlink" href="#id175" title="Link to this heading"></a></h6>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Issue</p></th>
+<th class="head"><p>I&amp;T Status</p></th>
+<th class="head"><p>Priority / Bug Severity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/registry-loader/issues/188">registry-loader#188</a> Harvest does not obtain credentials: credentials endpoint returns HTTP 500 at startup</p></td>
+<td><p>🟡</p></td>
+<td><p>s.critical</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/registry-loader/issues/160">registry-loader#160</a> PDS4_PDS_1K00 is not found</p></td>
+<td><p>🔵</p></td>
+<td><p>s.low</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/registry-loader/issues/169">registry-loader#169</a> Changing archive status with a package ID reports “could not be updated” after a successful update</p></td>
+<td><p>🟡</p></td>
+<td><p>s.medium</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/registry-loader/issues/179">registry-loader#179</a> Harvest does not normalize some PDS4 date fields, causing OpenSearch date parse failures (e.g. 2012-05-21Z)</p></td>
+<td><p>🟡</p></td>
+<td><p>s.high</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/registry-loader/issues/147">registry-loader#147</a> Harvest summary log per-product-type counts do not match actual success counts</p></td>
+<td><p>🔵</p></td>
+<td><p>s.medium</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id176">
+<h6>Requirements<a class="headerlink" href="#id176" title="Link to this heading"></a></h6>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Issue</p></th>
+<th class="head"><p>I&amp;T Status</p></th>
+<th class="head"><p>Priority / Bug Severity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/registry-loader/issues/157">registry-loader#157</a> As a registry user/operator, I want harvest to be robust to incomplete LDD load</p></td>
+<td><p>🔵</p></td>
+<td><p>s.medium</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+<hr class="docutils" />
+<section id="registry-sweepers">
+<h4>Registry-sweepers<a class="headerlink" href="#registry-sweepers" title="Link to this heading"></a></h4>
+<p><a href="#id177"><span class="problematic" id="id178">*</span></a>Scripts that run regularly on the registry database, to clean and consolidate information *</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/registry-sweepers#readme">User Guide</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/registry-sweepers">Github Repo</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/registry-sweepers/issues">Issue Tracking</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/registry-sweepers/tree/main/docs/requirements">Requirements</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/registry-sweepers/releases/latest">Stable Release</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/registry-sweepers/releases">Dev Release</a></p></td>
+</tr>
+</tbody>
+</table>
+<section id="id185">
+<h5>Planned Updates<a class="headerlink" href="#id185" title="Link to this heading"></a></h5>
+<section id="registry-sweepers-289-develop-testing-framework-for-sweepers">
+<h6><a class="reference external" href="https://github.com/NASA-PDS/registry-sweepers/issues/289">registry-sweepers#289</a> Develop Testing Framework for Sweepers<a class="headerlink" href="#registry-sweepers-289-develop-testing-framework-for-sweepers" title="Link to this heading"></a></h6>
+<blockquote>
+<div><p>No closed sub-issues identified for this theme in the current build yet. Click on the link in this section title for
+details.</p>
+</div></blockquote>
+</section>
+<section id="registry-sweepers-312-sweepers-updates-to-improve-registry-integrity-of-product-membership-and-ancestry">
+<h6><a class="reference external" href="https://github.com/NASA-PDS/registry-sweepers/issues/312">registry-sweepers#312</a> Sweepers updates to improve registry integrity of product membership and ancestry<a class="headerlink" href="#registry-sweepers-312-sweepers-updates-to-improve-registry-integrity-of-product-membership-and-ancestry" title="Link to this heading"></a></h6>
+<blockquote>
+<div><p>No closed sub-issues identified for this theme in the current build yet. Click on the link in this section title for
+details.</p>
+</div></blockquote>
+</section>
+</section>
+<section id="id186">
+<h5>Other Updates<a class="headerlink" href="#id186" title="Link to this heading"></a></h5>
+<section id="id187">
+<h6>Bugs<a class="headerlink" href="#id187" title="Link to this heading"></a></h6>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Issue</p></th>
+<th class="head"><p>I&amp;T Status</p></th>
+<th class="head"><p>Priority / Bug Severity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/registry-sweepers/issues/284">registry-sweepers#284</a> ancestry sweeper does not link a bundle to a re-harvested collection when the bundle is already stamped, leaving collection ancestor_refs empty and /members at 0</p></td>
+<td><p>🟡</p></td>
+<td><p>s.medium</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+</section>
+<hr class="docutils" />
+<section id="component-search-api">
+<h3>Component: Search API<a class="headerlink" href="#component-search-api" title="Link to this heading"></a></h3>
+<p><em>PDS Search API and client libraries</em></p>
+</section>
+<hr class="docutils" />
+<section id="component-system-engineering">
+<h3>Component: System Engineering<a class="headerlink" href="#component-system-engineering" title="Link to this heading"></a></h3>
+<p><em>System-level engineering, requirements, and documentation</em></p>
+<hr class="docutils" />
+<section id="github">
+<h4>.github<a class="headerlink" href="#github" title="Link to this heading"></a></h4>
+<p><em>GitHub-specific defaults for the Engineering Node of the Planetary Data System</em></p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/.github#readme">User Guide</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/.github">Github Repo</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/.github/issues">Issue Tracking</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/.github/tree/main/docs/requirements">Requirements</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/.github/releases/latest">Stable Release</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/.github/releases">Dev Release</a></p></td>
+</tr>
+</tbody>
+</table>
+<section id="id194">
+<h5>Planned Updates<a class="headerlink" href="#id194" title="Link to this heading"></a></h5>
+<p>No planned updates realized for this build in this repository.</p>
+</section>
+<section id="id195">
+<h5>Other Updates<a class="headerlink" href="#id195" title="Link to this heading"></a></h5>
+<section id="id196">
+<h6>Requirements<a class="headerlink" href="#id196" title="Link to this heading"></a></h6>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Issue</p></th>
+<th class="head"><p>I&amp;T Status</p></th>
+<th class="head"><p>Priority / Bug Severity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/.github/issues/23">.github#23</a> As a PDS Engineering Manager, I want a script to move open sprint-backlog issues to a new build sprint</p></td>
+<td><p>🔵</p></td>
+<td><p>p.should-have</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+<hr class="docutils" />
+<section id="lasso-issues">
+<h4>Lasso-issues<a class="headerlink" href="#lasso-issues" title="Link to this heading"></a></h4>
+<p><em>Utilities for wrapping GitHub API for creating specific data structures and reports from GitHub issues</em></p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/lasso-issues#readme">User Guide</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/lasso-issues">Github Repo</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/lasso-issues/issues">Issue Tracking</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/lasso-issues/tree/main/docs/requirements">Requirements</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/lasso-issues/releases/latest">Stable Release</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/lasso-issues/releases">Dev Release</a></p></td>
+</tr>
+</tbody>
+</table>
+<section id="id203">
+<h5>Planned Updates<a class="headerlink" href="#id203" title="Link to this heading"></a></h5>
+<p>No planned updates realized for this build in this repository.</p>
+</section>
+<section id="id204">
+<h5>Other Updates<a class="headerlink" href="#id204" title="Link to this heading"></a></h5>
+<section id="id205">
+<h6>Bugs<a class="headerlink" href="#id205" title="Link to this heading"></a></h6>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Issue</p></th>
+<th class="head"><p>I&amp;T Status</p></th>
+<th class="head"><p>Priority / Bug Severity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/lasso-issues/issues/75">lasso-issues#75</a> TestRail script does not look at private repositories</p></td>
+<td><p>🟡</p></td>
+<td><p>s.critical</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/lasso-issues/issues/71">lasso-issues#71</a> Some TestRail cases are not translating the Acceptance Criteria correctly</p></td>
+<td><p>🔵</p></td>
+<td><p>p.must-have</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+<hr class="docutils" />
+<section id="systems-engineering">
+<h4>Systems-engineering<a class="headerlink" href="#systems-engineering" title="Link to this heading"></a></h4>
+<p><em>Issue tracking repository as a centralized entry point for general PDS software bugs and feature requests.</em></p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/systems-engineering#readme">User Guide</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/systems-engineering">Github Repo</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/systems-engineering/issues">Issue Tracking</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/systems-engineering/tree/main/docs/requirements">Requirements</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/systems-engineering/releases/latest">Stable Release</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/systems-engineering/releases">Dev Release</a></p></td>
+</tr>
+</tbody>
+</table>
+<section id="id212">
+<h5>Planned Updates<a class="headerlink" href="#id212" title="Link to this heading"></a></h5>
+<section id="systems-engineering-159-b18-triage-security-code-scans">
+<h6><a class="reference external" href="https://github.com/NASA-PDS/systems-engineering/issues/159">systems-engineering#159</a> B18 Triage Security Code Scans<a class="headerlink" href="#systems-engineering-159-b18-triage-security-code-scans" title="Link to this heading"></a></h6>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Issue</p></th>
+<th class="head"><p>I&amp;T Status</p></th>
+<th class="head"><p>Priority / Bug Severity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/systems-engineering/issues/159">systems-engineering#159</a> B18 Triage Security Code Scans</p></td>
+<td><p>🔵</p></td>
+<td><p>unknown</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="systems-engineering-165-design-and-implement-account-structure-mapping-to-developer-tasks">
+<h6><a class="reference external" href="https://github.com/NASA-PDS/systems-engineering/issues/165">systems-engineering#165</a> Design and implement account structure mapping to developer tasks<a class="headerlink" href="#systems-engineering-165-design-and-implement-account-structure-mapping-to-developer-tasks" title="Link to this heading"></a></h6>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Issue</p></th>
+<th class="head"><p>I&amp;T Status</p></th>
+<th class="head"><p>Priority / Bug Severity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/systems-engineering/issues/165">systems-engineering#165</a> Design and implement account structure mapping to developer tasks</p></td>
+<td><p>🔵</p></td>
+<td><p>unknown</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="systems-engineering-173-capability-mapping-and-workforce-alignment">
+<h6><a class="reference external" href="https://github.com/NASA-PDS/systems-engineering/issues/173">systems-engineering#173</a> Capability Mapping and Workforce Alignment<a class="headerlink" href="#systems-engineering-173-capability-mapping-and-workforce-alignment" title="Link to this heading"></a></h6>
+<blockquote>
+<div><p>No closed sub-issues identified for this theme in the current build yet. Click on the link in this section title for
+details.</p>
+</div></blockquote>
+</section>
+<section id="systems-engineering-177-replace-eol-coldfusion-pds-subscription-service">
+<h6><a class="reference external" href="https://github.com/NASA-PDS/systems-engineering/issues/177">systems-engineering#177</a> Replace EOL ColdFusion PDS Subscription Service<a class="headerlink" href="#systems-engineering-177-replace-eol-coldfusion-pds-subscription-service" title="Link to this heading"></a></h6>
+<blockquote>
+<div><p>No closed sub-issues identified for this theme in the current build yet. Click on the link in this section title for
+details.</p>
+</div></blockquote>
+</section>
+<section id="systems-engineering-197-b19-increment-a-planning">
+<h6><a class="reference external" href="https://github.com/NASA-PDS/systems-engineering/issues/197">systems-engineering#197</a> B19 Increment A Planning<a class="headerlink" href="#systems-engineering-197-b19-increment-a-planning" title="Link to this heading"></a></h6>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Issue</p></th>
+<th class="head"><p>I&amp;T Status</p></th>
+<th class="head"><p>Priority / Bug Severity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/systems-engineering/issues/197">systems-engineering#197</a> B19 Increment A Planning</p></td>
+<td><p>🔵</p></td>
+<td><p>unknown</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="systems-engineering-198-b19-increment-b-pre-planning">
+<h6><a class="reference external" href="https://github.com/NASA-PDS/systems-engineering/issues/198">systems-engineering#198</a> B19 Increment B Pre-planning<a class="headerlink" href="#systems-engineering-198-b19-increment-b-pre-planning" title="Link to this heading"></a></h6>
+<blockquote>
+<div><p>No closed sub-issues identified for this theme in the current build yet. Click on the link in this section title for
+details.</p>
+</div></blockquote>
+</section>
+<section id="systems-engineering-199-b19-increment-b-planning">
+<h6><a class="reference external" href="https://github.com/NASA-PDS/systems-engineering/issues/199">systems-engineering#199</a> B19 Increment B Planning<a class="headerlink" href="#systems-engineering-199-b19-increment-b-planning" title="Link to this heading"></a></h6>
+<blockquote>
+<div><p>No closed sub-issues identified for this theme in the current build yet. Click on the link in this section title for
+details.</p>
+</div></blockquote>
+</section>
+<section id="systems-engineering-200-b19-increment-b-sustaining-bugs-urgent-requests-and-priority-changes">
+<h6><a class="reference external" href="https://github.com/NASA-PDS/systems-engineering/issues/200">systems-engineering#200</a> B19 Increment B Sustaining: Bugs, Urgent Requests and Priority Changes<a class="headerlink" href="#systems-engineering-200-b19-increment-b-sustaining-bugs-urgent-requests-and-priority-changes" title="Link to this heading"></a></h6>
+<blockquote>
+<div><p>No closed sub-issues identified for this theme in the current build yet. Click on the link in this section title for
+details.</p>
+</div></blockquote>
+</section>
+<section id="systems-engineering-201-b19-triage-security-code-scans">
+<h6><a class="reference external" href="https://github.com/NASA-PDS/systems-engineering/issues/201">systems-engineering#201</a> B19 Triage Security Code Scans<a class="headerlink" href="#systems-engineering-201-b19-triage-security-code-scans" title="Link to this heading"></a></h6>
+<blockquote>
+<div><p>No closed sub-issues identified for this theme in the current build yet. Click on the link in this section title for
+details.</p>
+</div></blockquote>
+</section>
+</section>
+</section>
+</section>
+<hr class="docutils" />
+<section id="component-system-tools">
+<h3>Component: System Tools<a class="headerlink" href="#component-system-tools" title="Link to this heading"></a></h3>
+<p><em>System-level utilities and libraries</em></p>
+</section>
+<hr class="docutils" />
+<section id="component-validate">
+<h3>Component: Validate<a class="headerlink" href="#component-validate" title="Link to this heading"></a></h3>
+<p><em>PDS4 data product validation tools</em></p>
+<hr class="docutils" />
+<section id="validate">
+<h4>Validate<a class="headerlink" href="#validate" title="Link to this heading"></a></h4>
+<p><em>Validates PDS4 product labels, data and PDS3 Volumes</em></p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://nasa-pds.github.io/validate/">User Guide</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/validate">Github Repo</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/validate/issues">Issue Tracking</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/validate/tree/main/docs/requirements">Requirements</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/validate/releases/latest">Stable Release</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/validate/releases">Dev Release</a></p></td>
+</tr>
+</tbody>
+</table>
+<section id="id219">
+<h5>Planned Updates<a class="headerlink" href="#id219" title="Link to this heading"></a></h5>
+<p>No planned updates realized for this build in this repository.</p>
+</section>
+<section id="id220">
+<h5>Other Updates<a class="headerlink" href="#id220" title="Link to this heading"></a></h5>
+<section id="id221">
+<h6>Bugs<a class="headerlink" href="#id221" title="Link to this heading"></a></h6>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Issue</p></th>
+<th class="head"><p>I&amp;T Status</p></th>
+<th class="head"><p>Priority / Bug Severity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/validate/issues/1687">validate#1687</a> validate does not exit non-zero when it finds no products (error.execution.no_products_found)</p></td>
+<td><p>🟡</p></td>
+<td><p>s.medium</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/validate/issues/1656">validate#1656</a> validate WARNs if value is below valid_minimum but equals missing_constant</p></td>
+<td><p>🟡</p></td>
+<td><p>s.medium</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/validate/issues/1684">validate#1684</a> ValidationTarget cache key ignores source and type parameters, causing incorrect cache hits</p></td>
+<td><p>🟡</p></td>
+<td><p>s.low</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/validate/issues/1738">validate#1738</a> Validate install page system requirements do not state Java 25 is required</p></td>
+<td><p>🟡</p></td>
+<td><p>unknown</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/validate/issues/1696">validate#1696</a> Validate is issuing spurious WARNING messages for files associated with directory_path_name</p></td>
+<td><p>🟡</p></td>
+<td><p>s.medium</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/validate/issues/1691">validate#1691</a> validate does not exit non-zero when a fatal internal error occurs during validation</p></td>
+<td><p>🟡</p></td>
+<td><p>s.medium</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/validate/issues/1632">validate#1632</a> Unexpected context_ref_mismatch warnings</p></td>
+<td><p>🟡</p></td>
+<td><p>s.medium</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/validate/issues/1698">validate#1698</a> Validate gives errors for non PDF/A-compliant PDFs that do not claim to be PDF/A</p></td>
+<td><p>🟡</p></td>
+<td><p>s.high</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/validate/issues/1735">validate#1735</a> Validate .json not being updated anymore?</p></td>
+<td><p>🟡</p></td>
+<td><p>s.medium</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+</section>
+<hr class="docutils" />
+<section id="component-web-content">
+<h3>Component: Web Content<a class="headerlink" href="#component-web-content" title="Link to this heading"></a></h3>
+<p><em>PDS website content management and legacy systems</em></p>
+<hr class="docutils" />
+<section id="edwg">
+<h4>Edwg<a class="headerlink" href="#edwg" title="Link to this heading"></a></h4>
+<p><em>PDS Editorial Working Group Working Area</em></p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/EdWG#readme">User Guide</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/EdWG">Github Repo</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/EdWG/issues">Issue Tracking</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/EdWG/tree/main/docs/requirements">Requirements</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/EdWG/releases/latest">Stable Release</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/EdWG/releases">Dev Release</a></p></td>
+</tr>
+</tbody>
+</table>
+<section id="id228">
+<h5>Planned Updates<a class="headerlink" href="#id228" title="Link to this heading"></a></h5>
+<section id="edwg-53-phase-1-pds-website-page-content-migration">
+<h6><a class="reference external" href="https://github.com/NASA-PDS/EdWG/issues/53">EdWG#53</a> Phase 1: PDS Website Page Content Migration<a class="headerlink" href="#edwg-53-phase-1-pds-website-page-content-migration" title="Link to this heading"></a></h6>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Issue</p></th>
+<th class="head"><p>I&amp;T Status</p></th>
+<th class="head"><p>Priority / Bug Severity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/EdWG/issues/53">EdWG#53</a> Phase 1: PDS Website Page Content Migration</p></td>
+<td><p>🔵</p></td>
+<td><p>unknown</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="edwg-140-generate-and-load-all-tools-and-services-products-into-registry">
+<h6><a class="reference external" href="https://github.com/NASA-PDS/EdWG/issues/140">EdWG#140</a> Generate and Load all Tools and Services Products into Registry<a class="headerlink" href="#edwg-140-generate-and-load-all-tools-and-services-products-into-registry" title="Link to this heading"></a></h6>
+<blockquote>
+<div><p>No closed sub-issues identified for this theme in the current build yet. Click on the link in this section title for
+details.</p>
+</div></blockquote>
+</section>
+</section>
+</section>
+<hr class="docutils" />
+<section id="portal">
+<h4>Portal<a class="headerlink" href="#portal" title="Link to this heading"></a></h4>
+<p><em>Parent repository for the NASA Planetary Data System (PDS) portal ecosystem. It serves as the central location for tracking update requests, tasks, and issues related to the pds.nasa.gov website.</em></p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://pds.nasa.gov">User Guide</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/portal">Github Repo</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/portal/issues">Issue Tracking</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/portal/tree/main/docs/requirements">Requirements</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/portal/releases/latest">Stable Release</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/portal/releases">Dev Release</a></p></td>
+</tr>
+</tbody>
+</table>
+<section id="id235">
+<h5>Planned Updates<a class="headerlink" href="#id235" title="Link to this heading"></a></h5>
+<p>No planned updates realized for this build in this repository.</p>
+</section>
+<section id="id236">
+<h5>Other Updates<a class="headerlink" href="#id236" title="Link to this heading"></a></h5>
+<section id="id237">
+<h6>Bugs<a class="headerlink" href="#id237" title="Link to this heading"></a></h6>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Issue</p></th>
+<th class="head"><p>I&amp;T Status</p></th>
+<th class="head"><p>Priority / Bug Severity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/portal/issues/166">portal#166</a> Portal editing emits intermittent errors</p></td>
+<td><p>🟡</p></td>
+<td><p>s.high</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/portal/issues/167">portal#167</a> Proactive instead of Reactive: As a Portal content editor, I want to access all Drupal editing endpoints without getting blocked</p></td>
+<td><p>🟡</p></td>
+<td><p>s.medium</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/portal/issues/164">portal#164</a> Homepage Planetary Bodies &amp; Systems dropdowns are not sorted by name</p></td>
+<td><p>🟡</p></td>
+<td><p>s.medium</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+</section>
+<hr class="docutils" />
+<section id="component-web-design">
+<h3>Component: Web Design<a class="headerlink" href="#component-web-design" title="Link to this heading"></a></h3>
+<p><em>PDS Web Design System (WDS) components and implementations</em></p>
+</section>
+<hr class="docutils" />
+<section id="component-web-dev">
+<h3>Component: Web Dev<a class="headerlink" href="#component-web-dev" title="Link to this heading"></a></h3>
+<p><em>Web development tools and demonstration applications</em></p>
+<hr class="docutils" />
+<section id="portal-drupal">
+<h4>Portal-drupal<a class="headerlink" href="#portal-drupal" title="Link to this heading"></a></h4>
+<p><em>The codebase which serves the PDS Portal</em></p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/portal-drupal#readme">User Guide</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/portal-drupal">Github Repo</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/portal-drupal/issues">Issue Tracking</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/portal-drupal/tree/main/docs/requirements">Requirements</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/portal-drupal/releases/latest">Stable Release</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/portal-drupal/releases">Dev Release</a></p></td>
+</tr>
+</tbody>
+</table>
+<section id="id244">
+<h5>Planned Updates<a class="headerlink" href="#id244" title="Link to this heading"></a></h5>
+<section id="portal-drupal-186-re-evaluate-dependabot-and-security-dependency-alert-triage-process">
+<h6><a class="reference external" href="https://github.com/NASA-PDS/portal-drupal/issues/186">portal-drupal#186</a> Re-evaluate Dependabot and security dependency alert triage process<a class="headerlink" href="#portal-drupal-186-re-evaluate-dependabot-and-security-dependency-alert-triage-process" title="Link to this heading"></a></h6>
+<blockquote>
+<div><p>No closed sub-issues identified for this theme in the current build yet. Click on the link in this section title for
+details.</p>
+</div></blockquote>
+</section>
+<section id="portal-drupal-190-improve-filtering-of-searches-with-autocomplete">
+<h6><a class="reference external" href="https://github.com/NASA-PDS/portal-drupal/issues/190">portal-drupal#190</a> Improve filtering of searches with autocomplete<a class="headerlink" href="#portal-drupal-190-improve-filtering-of-searches-with-autocomplete" title="Link to this heading"></a></h6>
+<blockquote>
+<div><p>No closed sub-issues identified for this theme in the current build yet. Click on the link in this section title for
+details.</p>
+</div></blockquote>
+</section>
+</section>
+<section id="id245">
+<h5>Other Updates<a class="headerlink" href="#id245" title="Link to this heading"></a></h5>
+<section id="id246">
+<h6>Bugs<a class="headerlink" href="#id246" title="Link to this heading"></a></h6>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Issue</p></th>
+<th class="head"><p>I&amp;T Status</p></th>
+<th class="head"><p>Priority / Bug Severity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/portal-drupal/issues/194">portal-drupal#194</a> Contact form confirmation message does not provide informative text</p></td>
+<td><p>🟡</p></td>
+<td><p>s.medium</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/portal-drupal/issues/170">portal-drupal#170</a> Deployment works but shows an error message at the end</p></td>
+<td><p>🟡</p></td>
+<td><p>s.medium</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/portal-drupal/issues/197">portal-drupal#197</a> Portal Target tab is not sorted and targets named without a LID reference are not shown</p></td>
+<td><p>🟡</p></td>
+<td><p>s.medium</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/portal-drupal/issues/196">portal-drupal#196</a> PDS4 document collections do not resolve to pds.mcp.nasa.gov URLs</p></td>
+<td><p>🟡</p></td>
+<td><p>s.critical</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id247">
+<h6>Requirements<a class="headerlink" href="#id247" title="Link to this heading"></a></h6>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Issue</p></th>
+<th class="head"><p>I&amp;T Status</p></th>
+<th class="head"><p>Priority / Bug Severity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/portal-drupal/issues/22">portal-drupal#22</a> As a PDS Manager, I want to track web portal metrics</p></td>
+<td><p>🟢</p></td>
+<td><p>p.must-have</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+<hr class="docutils" />
+<section id="portal-infra">
+<h4>Portal-infra<a class="headerlink" href="#portal-infra" title="Link to this heading"></a></h4>
+<p><em>Infrastructure for the CMS for the PDS home page (“portal”)</em></p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://pds-sit.mcp.nasa.gov/">User Guide</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/portal-infra">Github Repo</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/portal-infra/issues">Issue Tracking</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/portal-infra/tree/main/docs/requirements">Requirements</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/portal-infra/releases/latest">Stable Release</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/portal-infra/releases">Dev Release</a></p></td>
+</tr>
+</tbody>
+</table>
+<section id="id254">
+<h5>Planned Updates<a class="headerlink" href="#id254" title="Link to this heading"></a></h5>
+<section id="portal-infra-189-re-evaluate-deployment-architecture-to-remove-core-dependency-on-the-community-drupal-docker-image">
+<h6><a class="reference external" href="https://github.com/NASA-PDS/portal-infra/issues/189">portal-infra#189</a> Re-evaluate deployment architecture to remove core dependency on the community Drupal Docker image<a class="headerlink" href="#portal-infra-189-re-evaluate-deployment-architecture-to-remove-core-dependency-on-the-community-drupal-docker-image" title="Link to this heading"></a></h6>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Issue</p></th>
+<th class="head"><p>I&amp;T Status</p></th>
+<th class="head"><p>Priority / Bug Severity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/portal-infra/issues/189">portal-infra#189</a> Re-evaluate deployment architecture to remove core dependency on the community Drupal Docker image</p></td>
+<td><p>🔵</p></td>
+<td><p>unknown</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="id255">
+<h5>Other Updates<a class="headerlink" href="#id255" title="Link to this heading"></a></h5>
+<section id="id256">
+<h6>Bugs<a class="headerlink" href="#id256" title="Link to this heading"></a></h6>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Issue</p></th>
+<th class="head"><p>I&amp;T Status</p></th>
+<th class="head"><p>Priority / Bug Severity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/portal-infra/issues/192">portal-infra#192</a> Deployment failed with permissions issue in user_data</p></td>
+<td><p>🔵</p></td>
+<td><p>unknown</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/portal-infra/issues/180">portal-infra#180</a> Media uploads result in error message</p></td>
+<td><p>🟡</p></td>
+<td><p>s.high</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/portal-infra/issues/176">portal-infra#176</a> Portal Drupal—and other services—do not survive overnight or EC2 reboot</p></td>
+<td><p>🔵</p></td>
+<td><p>unknown</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+<hr class="docutils" />
+<section id="portal-search">
+<h4>Portal-search<a class="headerlink" href="#portal-search" title="Link to this heading"></a></h4>
+<p><em>A simplified search interface for NASA’s CMR Data Catalog</em></p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+<col style="width: 16.7%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://www.earthdata.nasa.gov/data/catalog">User Guide</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/portal-search">Github Repo</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/portal-search/issues">Issue Tracking</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/portal-search/tree/main/docs/requirements">Requirements</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/portal-search/releases/latest">Stable Release</a></p></td>
+<td><p><a class="reference external" href="https://github.com/NASA-PDS/portal-search/releases">Dev Release</a></p></td>
+</tr>
+</tbody>
+</table>
+<section id="id263">
+<h5>Planned Updates<a class="headerlink" href="#id263" title="Link to this heading"></a></h5>
+<p>No planned updates realized for this build in this repository.</p>
+</section>
+<section id="id264">
+<h5>Other Updates<a class="headerlink" href="#id264" title="Link to this heading"></a></h5>
+<section id="id265">
+<h6>Bugs<a class="headerlink" href="#id265" title="Link to this heading"></a></h6>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Issue</p></th>
+<th class="head"><p>I&amp;T Status</p></th>
+<th class="head"><p>Priority / Bug Severity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference external" href="https://github.com/NASA-PDS/portal-search/issues/31">portal-search#31</a> Portal search facets do not update when a facet value is selected</p></td>
+<td><p>🟡</p></td>
+<td><p>s.medium</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://github.com/NASA-PDS/portal-search/issues/30">portal-search#30</a> Portal keyword search returns different results depending on word order when a trailing wildcard is added</p></td>
+<td><p>🟡</p></td>
+<td><p>s.high</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+</section>
+<hr class="docutils" />
+<section id="other-coverage">
+<h3>Other Coverage<a class="headerlink" href="#other-coverage" title="Link to this heading"></a></h3>
+<p><em>Repositories not assigned to a specific component.</em></p>
+</section>
+</section>
+<section id="release-summary-metrics">
+<h2>Release Summary Metrics<a class="headerlink" href="#release-summary-metrics" title="Link to this heading"></a></h2>
+<p>This section provides a summary of the issues addressed in this release, organized by issue type.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Component/Repo</p></th>
+<th class="head"><p>Bugs</p></th>
+<th class="head"><p>Enhancements</p></th>
+<th class="head"><p>Requirements</p></th>
+<th class="head"><p>Tasks</p></th>
+<th class="head"><p>Themes</p></th>
+<th class="head"><p>Total</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Cloud Operations</strong></p></td>
+<td><p>8</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>3</p></td>
+<td><p>11</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Cloud Platform Engineering</strong></p></td>
+<td><p>0</p></td>
+<td><p>1</p></td>
+<td><p>16</p></td>
+<td><p>0</p></td>
+<td><p>12</p></td>
+<td><p>29</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Data Upload Manager</strong></p></td>
+<td><p>5</p></td>
+<td><p>0</p></td>
+<td><p>2</p></td>
+<td><p>0</p></td>
+<td><p>1</p></td>
+<td><p>8</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Deep Archive</strong></p></td>
+<td><p>2</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Devops</strong></p></td>
+<td><p>2</p></td>
+<td><p>0</p></td>
+<td><p>1</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Nucleus</strong></p></td>
+<td><p>1</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>4</p></td>
+<td><p>5</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Observability</strong></p></td>
+<td><p>3</p></td>
+<td><p>0</p></td>
+<td><p>2</p></td>
+<td><p>0</p></td>
+<td><p>2</p></td>
+<td><p>7</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>PDS4 Information Model</strong></p></td>
+<td><p>1</p></td>
+<td><p>4</p></td>
+<td><p>7</p></td>
+<td><p>0</p></td>
+<td><p>8</p></td>
+<td><p>20</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>PDS4 Viewer</strong></p></td>
+<td><p>2</p></td>
+<td><p>2</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>4</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Registry Tools</strong></p></td>
+<td><p>19</p></td>
+<td><p>0</p></td>
+<td><p>9</p></td>
+<td><p>0</p></td>
+<td><p>8</p></td>
+<td><p>36</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>System Engineering</strong></p></td>
+<td><p>2</p></td>
+<td><p>0</p></td>
+<td><p>1</p></td>
+<td><p>0</p></td>
+<td><p>9</p></td>
+<td><p>12</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Validate</strong></p></td>
+<td><p>9</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>9</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Web Content</strong></p></td>
+<td><p>3</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>2</p></td>
+<td><p>5</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Web Dev</strong></p></td>
+<td><p>9</p></td>
+<td><p>0</p></td>
+<td><p>1</p></td>
+<td><p>0</p></td>
+<td><p>3</p></td>
+<td><p>13</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>TOTAL</strong></p></td>
+<td><p><strong>66</strong></p></td>
+<td><p><strong>7</strong></p></td>
+<td><p><strong>39</strong></p></td>
+<td><p><strong>0</strong></p></td>
+<td><p><strong>52</strong></p></td>
+<td><p><strong>164</strong></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="liens">
+<h2>Liens<a class="headerlink" href="#liens" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Issue</p></th>
+<th class="head"><p>Title</p></th>
+<th class="head"><p>Rationale</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="engineering-node-software-catalog">
+<h2>Engineering Node Software Catalog<a class="headerlink" href="#engineering-node-software-catalog" title="Link to this heading"></a></h2>
+<p>The Engineering Node Software resources are listed in the <a class="reference external" href="https://nasa-pds.github.io/releases/19/index.html">Software Release Summary (B19)</a></p>
+</section>
+<section id="installation-and-operation">
+<h2>Installation and Operation<a class="headerlink" href="#installation-and-operation" title="Link to this heading"></a></h2>
+<p>PDS Engineering Node Software have 3 different venues/purposes for execution: Standalone, Discipline Node Deployment or
+Engineering Node-only Deployment
+For the Installation and Operation manual see the <cite>users manuals</cite> in the software summary sections below:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://nasa-pds.github.io/releases/11.1/index.html#standalone-tools-and-libraries">PDS Standalone</a></p></li>
+<li><p><a class="reference external" href="https://nasa-pds.github.io/releases/11.1/index.html#discipline-node-services">PDS Discipline Nodes</a></p></li>
+<li><p><a class="reference external" href="https://nasa-pds.github.io/releases/11.1/index.html#enineering-node-services">PDS Engineering Node Only</a></p></li>
+</ul>
+</section>
+<section id="reference-documents">
+<h2>Reference documents<a class="headerlink" href="#reference-documents" title="Link to this heading"></a></h2>
+<p>This section details the controlling and applicable documents referenced for this release. The controlling documents are
+as follows:</p>
+<ul class="simple">
+<li><p>PDS Level 1, 2 and 3 Requirements, April 20, 2017.</p></li>
+<li><p>PDS4 Project Plan, July 17, 2013.</p></li>
+<li><p>PDS4 System Architecture Specification, Version 1.3, September 1, 2013.</p></li>
+<li><p>PDS4 Operations Concept, Version 1.0, September 1, 2013.</p></li>
+<li><p>PDS Harvest Tool Software Requirements and Design Document (SRD/SDD), Version 1.2, September 1, 2013.</p></li>
+<li><p>PDS Preparation Tools Software Requirements and Design Document (SRD/SDD), Version 0.3, September 1, 2013.</p></li>
+<li><p>PDS Registry Service Software Requirements and Design Document (SRD/SDD), Version 1.1, September 1, 2013.</p></li>
+<li><p>PDS Report Service Software Requirements and Design Document (SRD/SDD), Version 1.1, September 1, 2013.</p></li>
+<li><p>PDS Search Service Software Requirements and Design Document (SRD/SDD), Version 1.0, September 1, 2013.</p></li>
+<li><p>PDS Search Scenarios, Version 1.0, September 1, 2013.</p></li>
+<li><p>PDS Search Protocol, Version 1.2, March 21, 2014.</p></li>
+<li><p>PDAP Search Protocol, Version 1.0, March 21, 2014.</p></li>
+<li><p>PDS Security Service Software Requirements and Design Document (SRD/SDD), Version 1.1, September 1, 2013.</p></li>
+<li><p><a class="reference external" href="https://github.com/NASA-PDS/pds-deep-archive/blob/master/docs/pds4_nssdca_delivery_design_20191219.docx">PDS Deep Archive Software Requirements and Design Document (SRD/SDD)</a></p></li>
+<li><p><a class="reference external" href="https://github.com/NASA-PDS/pds-doi-service/blob/master/docs/design/pds-doi-service-srd.md">PDS DOI Service Requirements and Design Document (SRD/SDD)</a></p></li>
+</ul>
+</section>
 </section>
 
 
