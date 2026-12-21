@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What This Repo Is
 
-This is the source for the [NASA PDS Software Portal](https://nasa-pds.github.io) — a Sphinx-generated static site that documents PDS software builds, processes, and team information. The repo doubles as the GitHub Pages host: the root of `main` contains the pre-built HTML output, while `docs/source/` contains the RST/Markdown source.
+This is the source for the [NASA PDS Software Portal](https://nasa-pds.github.io) — a Sphinx-generated static site that documents PDS software builds, processes, and team information. `docs/source/` contains the RST/Markdown source. CI builds the site and deploys it to GitHub Pages (Settings > Pages > Source is "GitHub Actions"); no generated HTML is committed.
 
 ## Build Commands
 
@@ -12,22 +12,18 @@ This is the source for the [NASA PDS Software Portal](https://nasa-pds.github.io
 # Install dependencies (use a virtualenv)
 pip install -r requirements.txt
 
-# Build and deploy HTML to the repo root (used by CI and for local preview)
-cd docs && make github
-
-# Build HTML locally without copying to root
+# Build HTML locally
 cd docs && make html
 # Output goes to docs/build/html/
 ```
 
-The `make github` target runs `make clean html` then copies `docs/build/html/` up to the repo root — this is what CI commits to `main` as the live site.
-
 ## Architecture
 
-**Two-layer structure:**
+**Single source tree:** everything published lives under `docs/source/`. Edit there.
 
-1. **`docs/source/`** — Sphinx source (RST + Markdown). Edit here.
-2. **Repo root** — Pre-built HTML committed by CI (`pdsen-ci` bot). Do not edit HTML files directly; they are regenerated on every build.
+- Sphinx pages (RST/Markdown) are built into the site.
+- `docs/source/_extra/` is copied as-is into the site root (`html_extra_path`): release PDFs (`releases/<N>/`), plan redirect pages (`releases/<N>/plan.html`), legacy pages with no Sphinx source (`developer/`, `contribute/`, `pds-*/`, `images/`, `getting-started.html`), the Google verification file, and `.nojekyll`.
+- `conf.py` generates the `releases/current/{index,plan,rdd}.html` redirects and the in-dev build's `plan.html` redirect at build time.
 
 **Key source directories:**
 
@@ -40,8 +36,8 @@ The `make github` target runs `make clean html` then copies `docs/build/html/` u
 
 **CI workflows (`.github/workflows/`):**
 
-- `build.yml` — Triggered on pushes to non-`main` branches that touch `docs/source/**`; builds and commits HTML back to that branch. Skips if actor is `pdsen-ci` to prevent loops.
-- `rdd-gen.yml` — Runs weekly (Friday midnight); uses `pds-issues` CLI to generate `rdd.rst` for the current in-development build (`in_dev` in `builds.json`), then rebuilds the site.
+- `deploy.yml` — Builds the Sphinx site on pull requests (as a check, including that the non-Sphinx files are present) and on pushes to `main`, which also deploy to GitHub Pages.
+- `rdd-gen.yml` — Runs weekly (Friday midnight); uses `pds-issues` CLI to generate `rdd.rst` for the current in-development build (`in_dev` in `builds.json`) and commits it to `main`, which triggers a deploy.
 
 ## Adding a New Build Release
 
