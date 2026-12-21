@@ -65,6 +65,7 @@ jobs:
             developer/developer.html \
             pds-doi-service/index.html \
             getting-started.html \
+            _static/images/noun_certified_18093.png \
             support/contribute.html \
             support/forum.html \
             teams/teams.html \
