@@ -2,9 +2,9 @@
 
 name: Deploy Site
 
-# Builds the Sphinx site and, when enabled, deploys it with GitHub Pages
-# Actions. Deployment runs only on main and only when the repository variable
-# PAGES_DEPLOY is 'true' (and Settings > Pages > Source is "GitHub Actions").
+# Builds the Sphinx site on pull requests and pushes to main, and deploys it
+# with GitHub Pages Actions on pushes to main (requires Settings > Pages >
+# Source set to "GitHub Actions").
 
 on:
   push:
@@ -81,7 +81,7 @@ jobs:
   deploy:
     name: 'Deploy to GitHub Pages'
     needs: build
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.PAGES_DEPLOY == 'true'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       pages: write
