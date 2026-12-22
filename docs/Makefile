@@ -12,11 +12,6 @@ BUILDDIR      = build
 help:
 	@$(SPHINXBUILD) -M help "$(SOURCEDIR)" "$(BUILDDIR)" $(SPHINXOPTS) $(O)
 
-github:
-	@make clean html
-	@find .. -mindepth 1 -maxdepth 1 -type d -not -name "*git*" -not -name "*docs"
-	@cp -a build/html/. ..
-
 .PHONY: help Makefile
 
 # Catch-all target: route all unknown targets to Sphinx using the new

@@ -65,6 +65,10 @@ jobs:
             developer/developer.html \
             pds-doi-service/index.html \
             getting-started.html \
+            _static/images/noun_certified_18093.png \
+            support/contribute.html \
+            support/forum.html \
+            teams/teams.html \
             releases/17/PDS-B17-DDR.pdf; do
             if [ ! -e "${out}/${f}" ]; then
               echo "::error::Missing from built site: ${f}"

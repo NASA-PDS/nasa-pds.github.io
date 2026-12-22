@@ -37,20 +37,13 @@ jobs:
           mkdir -p docs/source/releases/${{ steps.build.outputs.number }}
           mv pdsen_issues.rst docs/source/releases/${{ steps.build.outputs.number }}/rdd.rst
 
-      - name: Make Sphinx
-        id: make
-        run: |
-          cd docs
-          make github
-          cd ..
-
-      - name: Push LDDs to Github
+      - name: Commit RDD
         run: |
           git config --local user.email "pdsen-ci@jpl.nasa.gov"
           git config --local user.name "PDSEN CI Bot"
-          git add -A .
-          git commit --allow-empty -m "Auto-generated RDD by PDSEN CI Bot"
-          
+          git add docs/source/releases/${{ steps.build.outputs.number }}/rdd.rst
+          git diff --cached --quiet || git commit -m "Auto-generated RDD by PDSEN CI Bot"
+
       - name: Push changes
         uses: ad-m/github-push-action@7fba72704ad2db819788db8f2d9e7d1dfbebe089
         with:
