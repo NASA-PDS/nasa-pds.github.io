@@ -147,21 +147,21 @@ Bugs
 +---------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
 | Issue                                                                                                                                                               | I&T Status        | Priority / Bug Severity   |
 +=====================================================================================================================================================================+===================+===========================+
-| `outlaw-tracker#89`_ Restrict registry API load balancer ingress to CloudFront and approved ranges                                                                  | |:blue_circle:|   | s.high                    |
+| `outlaw-tracker#78`_ [Science Cloud] Critical KEV vulnerabilities on 7 EC2 instances (test due 2026-10-29, prod due 2026-11-05)                                     | |:yellow_circle:| | s.critical                |
 +---------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
 | `outlaw-tracker#86`_ [NASA-PDS/portal-drupal] CVE-2026-132165: Drupal core unauthenticated RCE via install.php — actively exploited, CISA KEV due Nov 27 (CRITICAL) | |:yellow_circle:| | s.critical                |
 +---------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
-| `outlaw-tracker#78`_ [Science Cloud] Critical KEV vulnerabilities on 7 EC2 instances (test due 2026-10-29, prod due 2026-11-05)                                     | |:yellow_circle:| | s.critical                |
+| `outlaw-tracker#74`_ [NASA-PDS/registry-api] Fix docker image vulnerability found by AWS security hub                                                               | |:yellow_circle:| | s.critical                |
 +---------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
-| `outlaw-tracker#76`_ [NASA-PDS/registry-sweepers] Critical KEV vulnerabilities in ECR image pds-registry-sweepers (prod, due 2026-11-05)                            | |:yellow_circle:| | s.critical                |
+| `outlaw-tracker#81`_ [NASA-PDS/portal-drupal/] High Composer Vulnerabilities                                                                                        | |:yellow_circle:| | unknown                   |
 +---------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
 | `outlaw-tracker#77`_ [NASA-PDS/nucleus] Critical KEV vulnerabilities in ECR image pds-nucleus-tools-java (test, due 2026-10-30)                                     | |:yellow_circle:| | s.critical                |
 +---------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
 | `outlaw-tracker#73`_ [NASA-PDS/portal-drupal] PHP remote code execution vulnerabilities (CVE-2026-109618, CVE-2026-109619)                                          | |:yellow_circle:| | s.critical                |
 +---------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
-| `outlaw-tracker#81`_ [NASA-PDS/portal-drupal/] High Composer Vulnerabilities                                                                                        | |:yellow_circle:| | unknown                   |
+| `outlaw-tracker#76`_ [NASA-PDS/registry-sweepers] Critical KEV vulnerabilities in ECR image pds-registry-sweepers (prod, due 2026-11-05)                            | |:yellow_circle:| | s.critical                |
 +---------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
-| `outlaw-tracker#74`_ [NASA-PDS/registry-api] Fix docker image vulnerability found by AWS security hub                                                               | |:yellow_circle:| | s.critical                |
+| `outlaw-tracker#89`_ Restrict registry API load balancer ingress to CloudFront and approved ranges                                                                  | |:blue_circle:|   | s.high                    |
 +---------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
 
 --------
@@ -206,8 +206,13 @@ Planned Updates
 
 `pdc-cds-infra#154`_ PDS Model Access Gateway Infrastructure as Code
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    No closed sub-issues identified for this theme in the current build yet. Click on the link in this section title for
-    details.
+
++----------------------------------------------------------------------+-----------------+---------------------------+
+| Issue                                                                | I&T Status      | Priority / Bug Severity   |
++======================================================================+=================+===========================+
+| `pdc-cds-infra#154`_ PDS Model Access Gateway Infrastructure as Code | |:blue_circle:| | unknown                   |
++----------------------------------------------------------------------+-----------------+---------------------------+
+
 
 `pdc-cds-infra#193`_ WAF bot and rate protection for PDS web, API, and download traffic
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -251,9 +256,9 @@ Requirements
 +---------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
 | `pdc-cds-infra#166`_ As a platform engineer, I want a Route 53 private hosted zone for internal service hostnames                     | |:yellow_circle:| | p.must-have               |
 +---------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
-| `pdc-cds-infra#121`_ As an operator, I want to manage an IP/subnet blocklist to block suspected bots without WAF access               | |:blue_circle:|   | p.must-have               |
-+---------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
 | `pdc-cds-infra#44`_ As a data engineer, I want CloudFront real-time logs enabled for pds-main distribution                            | |:green_circle:|  | p.must-have               |
++---------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
+| `pdc-cds-infra#121`_ As an operator, I want to manage an IP/subnet blocklist to block suspected bots without WAF access               | |:blue_circle:|   | p.must-have               |
 +---------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
 
 --------
@@ -313,11 +318,11 @@ Requirements
 +--------------------------------------------------------------------------------------------------------------------------------------------------------------+-----------------+---------------------------+
 | Issue                                                                                                                                                        | I&T Status      | Priority / Bug Severity   |
 +==============================================================================================================================================================+=================+===========================+
-| `pdc-tenant-infra#32`_ As a cloud platform engineer, I want a lifecycle rule on all tenant buckets to abort incomplete multipart uploads                     | |:blue_circle:| | p.must-have               |
+| `pdc-tenant-infra#30`_ As a cloud platform engineer, I want an S3 Intelligent-Tiering lifecycle policy on all non-backup, non-logs tenant buckets            | |:blue_circle:| | p.must-have               |
 +--------------------------------------------------------------------------------------------------------------------------------------------------------------+-----------------+---------------------------+
 | `pdc-tenant-infra#72`_ As a node operator, I want an S3 Inventory report of the tenant archive bucket delivered to the logs bucket and kept for 24 months    | |:blue_circle:| | p.must-have               |
 +--------------------------------------------------------------------------------------------------------------------------------------------------------------+-----------------+---------------------------+
-| `pdc-tenant-infra#30`_ As a cloud platform engineer, I want an S3 Intelligent-Tiering lifecycle policy on all non-backup, non-logs tenant buckets            | |:blue_circle:| | p.must-have               |
+| `pdc-tenant-infra#32`_ As a cloud platform engineer, I want a lifecycle rule on all tenant buckets to abort incomplete multipart uploads                     | |:blue_circle:| | p.must-have               |
 +--------------------------------------------------------------------------------------------------------------------------------------------------------------+-----------------+---------------------------+
 | `pdc-tenant-infra#29`_ As a cloud platform engineer, I want S3 server access logging enabled on the tenant archive bucket with partition-friendly key format | |:blue_circle:| | p.must-have               |
 +--------------------------------------------------------------------------------------------------------------------------------------------------------------+-----------------+---------------------------+
@@ -413,11 +418,11 @@ Bugs
 +---------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
 | `data-upload-manager#384`_ Authorizer does not support multiple Cognito user groups per node ID                                       | |:yellow_circle:| | s.high                    |
 +---------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
-| `data-upload-manager#392`_ Dry run actually ran when placed at the end of the command list                                            | |:green_circle:|  | s.high                    |
+| `data-upload-manager#387`_ DUM does not upload weblogs on Windows OS                                                                  | |:green_circle:|  | s.high                    |
 +---------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
 | `data-upload-manager#410`_ DUM bucket map YAML lacks effective configuration management, causing weblog uploads to fail with HTTP 500 | |:yellow_circle:| | s.critical                |
 +---------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
-| `data-upload-manager#387`_ DUM does not upload weblogs on Windows OS                                                                  | |:green_circle:|  | s.high                    |
+| `data-upload-manager#392`_ Dry run actually ran when placed at the end of the command list                                            | |:green_circle:|  | s.high                    |
 +---------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
 
 Requirements
@@ -564,6 +569,15 @@ No planned updates realized for this build in this repository.
 
 Other Updates
 +++++++++++++
+Bugs
+^^^^
+
++--------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
+| Issue                                                                                                  | I&T Status        | Priority / Bug Severity   |
++========================================================================================================+===================+===========================+
+| `roundup-action#194`_ Stable roundup requirements step generates requirements for the previous release | |:yellow_circle:| | s.medium                  |
++--------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
+
 Requirements
 ^^^^^^^^^^^^
 
@@ -676,11 +690,11 @@ Bugs
 +----------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
 | Issue                                                                                                          | I&T Status        | Priority / Bug Severity   |
 +================================================================================================================+===================+===========================+
-| `o11y-cloudfront-batch#121`_ Logstash EC2 Route53 record is not in a private hosted zone and should be removed | |:yellow_circle:| | s.medium                  |
-+----------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
 | `o11y-cloudfront-batch#146`_ OpenSearch production domain is out of disk and blocks indexing of web logs       | |:yellow_circle:| | s.critical                |
 +----------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
 | `o11y-cloudfront-batch#107`_ Logstash falls behind on log processing due to insufficient JVM heap              | |:blue_circle:|   | unknown                   |
++----------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
+| `o11y-cloudfront-batch#121`_ Logstash EC2 Route53 record is not in a private hosted zone and should be removed | |:yellow_circle:| | s.medium                  |
 +----------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
 
 Requirements
@@ -856,13 +870,13 @@ Requirements
 +---------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
 | Issue                                                                                                   | I&T Status        | Priority / Bug Severity   |
 +=========================================================================================================+===================+===========================+
-| `pds4-information-model#1037`_ CCB-63: International characters / Unicode support for names - IM Update | |:green_circle:|  | p.must-have               |
-+---------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
-| `pds4-information-model#1096`_ CCB-94: Add Modification_History to Ingest_LDD                           | |:yellow_circle:| | p.must-have               |
-+---------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
 | `pds4-information-model#1094`_ CCB-97: Product type not specified for Product Context                   | |:green_circle:|  | p.must-have               |
 +---------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
 | `pds4-information-model#1076`_ CCB-90: Add archival_to_native back pointer to reference_type            | |:green_circle:|  | p.must-have               |
++---------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
+| `pds4-information-model#1037`_ CCB-63: International characters / Unicode support for names - IM Update | |:green_circle:|  | p.must-have               |
++---------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
+| `pds4-information-model#1096`_ CCB-94: Add Modification_History to Ingest_LDD                           | |:yellow_circle:| | p.must-have               |
 +---------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
 
 Enhancements
@@ -871,13 +885,13 @@ Enhancements
 +--------------------------------------------------------------------------------+-----------------+---------------------------+
 | Issue                                                                          | I&T Status      | Priority / Bug Severity   |
 +================================================================================+=================+===========================+
-| `pds4-information-model#1109`_ [namespace-registry] add new namespace samp     | |:blue_circle:| | p.must-have               |
+| `pds4-information-model#1079`_ [namespace-registry] add new namespace di       | |:blue_circle:| | p.must-have               |
 +--------------------------------------------------------------------------------+-----------------+---------------------------+
 | `pds4-information-model#1098`_ [namespace-registry] add new namespace ro_miro  | |:blue_circle:| | p.must-have               |
 +--------------------------------------------------------------------------------+-----------------+---------------------------+
-| `pds4-information-model#1097`_ [namespace-registry] add new namespace ro_alice | |:blue_circle:| | p.must-have               |
+| `pds4-information-model#1109`_ [namespace-registry] add new namespace samp     | |:blue_circle:| | p.must-have               |
 +--------------------------------------------------------------------------------+-----------------+---------------------------+
-| `pds4-information-model#1079`_ [namespace-registry] add new namespace di       | |:blue_circle:| | p.must-have               |
+| `pds4-information-model#1097`_ [namespace-registry] add new namespace ro_alice | |:blue_circle:| | p.must-have               |
 +--------------------------------------------------------------------------------+-----------------+---------------------------+
 
 --------
@@ -915,9 +929,9 @@ Bugs
 +----------------------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
 | Issue                                                                                                                      | I&T Status        | Priority / Bug Severity   |
 +============================================================================================================================+===================+===========================+
-| `pds4-jparser#52`_ Fix code scanning alert - Resolving XML external entity in user-controlled data                         | |:yellow_circle:| | s.low                     |
-+----------------------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
 | `pds4-jparser#230`_ Memory mappings retained after ByteWiseFileAccessor.close() prevent temporary directory cleanup on NFS | |:yellow_circle:| | s.low                     |
++----------------------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
+| `pds4-jparser#52`_ Fix code scanning alert - Resolving XML external entity in user-controlled data                         | |:yellow_circle:| | s.low                     |
 +----------------------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
 
 Enhancements
@@ -995,11 +1009,11 @@ Bugs
 +--------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
 | Issue                                                                                                        | I&T Status        | Priority / Bug Severity   |
 +==============================================================================================================+===================+===========================+
+| `registry#630`_ Clean up urn:nasa:pds:mars2020_mission bundle versions from the registry                     | |:yellow_circle:| | s.medium                  |
++--------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
 | `registry#582`_ Members missing in collections seen from API for `urn:nasa:pds:lp-er-calibrated` collections | |:yellow_circle:| | s.high                    |
 +--------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
 | `registry#608`_ ATM registry index mapping lacks alternate_ids and _package_id                               | |:yellow_circle:| | s.critical                |
-+--------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
-| `registry#630`_ Clean up urn:nasa:pds:mars2020_mission bundle versions from the registry                     | |:yellow_circle:| | s.medium                  |
 +--------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
 
 --------
@@ -1034,11 +1048,11 @@ Bugs
 +-----------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
 | Issue                                                                                                                                   | I&T Status        | Priority / Bug Severity   |
 +=========================================================================================================================================+===================+===========================+
-| `registry-api#829`_ Collection /members endpoint does not return complete member count for `mars2020_navcam_ops_stereo:data` collection | |:green_circle:|  | s.high                    |
-+-----------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
 | `registry-api#832`_ Registry API productList fetches blob fields into heap causing OOM crash loop in ECS                                | |:yellow_circle:| | s.critical                |
 +-----------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
 | `registry-api#830`_ Received 503 errors from the API in production                                                                      | |:yellow_circle:| | s.high                    |
++-----------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
+| `registry-api#829`_ Collection /members endpoint does not return complete member count for `mars2020_navcam_ops_stereo:data` collection | |:green_circle:|  | s.high                    |
 +-----------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
 | `registry-api#788`_ Products endpoint returns multiple versions of the same LID in a single query                                       | |:green_circle:|  | s.high                    |
 +-----------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
@@ -1112,11 +1126,11 @@ Requirements
 +-------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
 | Issue                                                                                                                                                       | I&T Status        | Priority / Bug Severity   |
 +=============================================================================================================================================================+===================+===========================+
-| `registry-legacy-solr#318`_ As a data user, I want keyword search to understand synonyms for science facets so that I can find products with my own wording | |:yellow_circle:| | p.should-have             |
-+-------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
 | `registry-legacy-solr#317`_ As a data user, I want to search by Science_Facets values so that I can find products by what the data is about                 | |:yellow_circle:| | p.should-have             |
 +-------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
 | `registry-legacy-solr#315`_ As a registry operator, I want to install a release and upgrade the registry with one script                                    | |:yellow_circle:| | p.should-have             |
++-------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
+| `registry-legacy-solr#318`_ As a data user, I want keyword search to understand synonyms for science facets so that I can find products with my own wording | |:yellow_circle:| | p.should-have             |
 +-------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
 
 --------
@@ -1148,15 +1162,15 @@ Bugs
 +------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
 | Issue                                                                                                                              | I&T Status        | Priority / Bug Severity   |
 +====================================================================================================================================+===================+===========================+
+| `registry-loader#147`_ Harvest summary log per-product-type counts do not match actual success counts                              | |:blue_circle:|   | s.medium                  |
++------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
 | `registry-loader#169`_ Changing archive status with a package ID reports "could not be updated" after a successful update          | |:yellow_circle:| | s.medium                  |
 +------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
 | `registry-loader#179`_ Harvest does not normalize some PDS4 date fields, causing OpenSearch date parse failures (e.g. 2012-05-21Z) | |:yellow_circle:| | s.high                    |
 +------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
-| `registry-loader#188`_ Harvest does not obtain credentials: credentials endpoint returns HTTP 500 at startup                       | |:yellow_circle:| | s.critical                |
-+------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
-| `registry-loader#147`_ Harvest summary log per-product-type counts do not match actual success counts                              | |:blue_circle:|   | s.medium                  |
-+------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
 | `registry-loader#160`_ PDS4_PDS_1K00 is not found                                                                                  | |:blue_circle:|   | s.low                     |
++------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
+| `registry-loader#188`_ Harvest does not obtain credentials: credentials endpoint returns HTTP 500 at startup                       | |:yellow_circle:| | s.critical                |
 +------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
 
 Requirements
@@ -1288,6 +1302,38 @@ Bugs
 
 --------
 
+Lasso-requirements
+~~~~~~~~~~~~~~~~~~
+*Requirements reports of software projects based on GitHub issues*
+
+.. list-table:: 
+   :widths: 15 15 15 15 15 15
+
+   * - `User Guide <https://github.com/NASA-PDS/lasso-requirements#readme>`_
+     - `Github Repo <https://github.com/NASA-PDS/lasso-requirements>`_
+     - `Issue Tracking <https://github.com/NASA-PDS/lasso-requirements/issues>`_ 
+     - `Requirements <https://github.com/NASA-PDS/lasso-requirements/tree/main/docs/requirements>`_ 
+     - `Stable Release <https://github.com/NASA-PDS/lasso-requirements/releases/latest>`_ 
+     - `Dev Release <https://github.com/NASA-PDS/lasso-requirements/releases>`_ 
+
+
+Planned Updates
++++++++++++++++
+No planned updates realized for this build in this repository.
+
+Other Updates
++++++++++++++
+Bugs
+^^^^
+
++----------------------------------------------------------+-------------------+---------------------------+
+| Issue                                                    | I&T Status        | Priority / Bug Severity   |
++==========================================================+===================+===========================+
+| `lasso-requirements#3`_ Roundup Action workflows missing | |:yellow_circle:| | s.low                     |
++----------------------------------------------------------+-------------------+---------------------------+
+
+--------
+
 Systems-engineering
 ~~~~~~~~~~~~~~~~~~~
 *Issue tracking repository as a centralized entry point for general PDS software bugs and feature requests.*
@@ -1406,26 +1452,46 @@ Bugs
 +----------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
 | Issue                                                                                                          | I&T Status        | Priority / Bug Severity   |
 +================================================================================================================+===================+===========================+
-| `validate#1698`_ Validate gives errors for non PDF/A-compliant PDFs that do not claim to be PDF/A              | |:yellow_circle:| | s.high                    |
-+----------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
-| `validate#1632`_ Unexpected context_ref_mismatch warnings                                                      | |:yellow_circle:| | s.medium                  |
-+----------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
-| `validate#1656`_ validate WARNs if value is below valid_minimum but equals missing_constant                    | |:yellow_circle:| | s.medium                  |
-+----------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
-| `validate#1691`_ validate does not exit non-zero when a fatal internal error occurs during validation          | |:yellow_circle:| | s.medium                  |
-+----------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
-| `validate#1735`_ Validate .json not being updated anymore?                                                     | |:yellow_circle:| | s.medium                  |
+| `validate#1696`_ Validate is issuing spurious WARNING messages for files associated with directory_path_name   | |:yellow_circle:| | s.medium                  |
 +----------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
 | `validate#1684`_ ValidationTarget cache key ignores source and type parameters, causing incorrect cache hits   | |:yellow_circle:| | s.low                     |
 +----------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
-| `validate#1726`_ Non-useful error message with bad bundle.xml                                                  | |:yellow_circle:| | s.low                     |
+| `validate#1632`_ Unexpected context_ref_mismatch warnings                                                      | |:yellow_circle:| | s.medium                  |
 +----------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
 | `validate#1738`_ Validate install page system requirements do not state Java 25 is required                    | |:yellow_circle:| | unknown                   |
 +----------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
-| `validate#1696`_ Validate is issuing spurious WARNING messages for files associated with directory_path_name   | |:yellow_circle:| | s.medium                  |
+| `validate#1726`_ Non-useful error message with bad bundle.xml                                                  | |:yellow_circle:| | s.low                     |
++----------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
+| `validate#1656`_ validate WARNs if value is below valid_minimum but equals missing_constant                    | |:yellow_circle:| | s.medium                  |
++----------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
+| `validate#1735`_ Validate .json not being updated anymore?                                                     | |:yellow_circle:| | s.medium                  |
++----------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
+| `validate#1691`_ validate does not exit non-zero when a fatal internal error occurs during validation          | |:yellow_circle:| | s.medium                  |
 +----------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
 | `validate#1687`_ validate does not exit non-zero when it finds no products (error.execution.no_products_found) | |:yellow_circle:| | s.medium                  |
 +----------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
+| `validate#1698`_ Validate gives errors for non PDF/A-compliant PDFs that do not claim to be PDF/A              | |:yellow_circle:| | s.high                    |
++----------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
+
+Requirements
+^^^^^^^^^^^^
+
++-----------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
+| Issue                                                                                                                                   | I&T Status        | Priority / Bug Severity   |
++=========================================================================================================================================+===================+===========================+
+| `validate#1713`_ As a PDS data engineer/data provider, I want to reduce the number of similar warnings issued for a single data product | |:yellow_circle:| | p.could-have              |
++-----------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
+
+Enhancements
+^^^^^^^^^^^^
+
++-----------------------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
+| Issue                                                                                                                       | I&T Status        | Priority / Bug Severity   |
++=============================================================================================================================+===================+===========================+
+| `validate#1620`_ Refactor: AggregateManager static mutable state and ArrayList return types                                 | |:yellow_circle:| | p.should-have             |
++-----------------------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
+| `validate#150`_ Update software to handle catalog files the same fashion when specified via command-line versus config file | |:yellow_circle:| | p.could-have              |
++-----------------------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
 
 --------
 
@@ -1496,9 +1562,9 @@ Bugs
 +------------------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
 | Issue                                                                                                                                          | I&T Status        | Priority / Bug Severity   |
 +================================================================================================================================================+===================+===========================+
-| `portal#164`_ Homepage Planetary Bodies & Systems dropdowns are not sorted by name                                                             | |:yellow_circle:| | s.medium                  |
-+------------------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
 | `portal#167`_ Proactive instead of Reactive: As a Portal content editor, I want to access all Drupal editing endpoints without getting blocked | |:yellow_circle:| | s.medium                  |
++------------------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
+| `portal#164`_ Homepage Planetary Bodies & Systems dropdowns are not sorted by name                                                             | |:yellow_circle:| | s.medium                  |
 +------------------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
 | `portal#166`_ Portal editing emits intermittent errors                                                                                         | |:yellow_circle:| | s.high                    |
 +------------------------------------------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
@@ -1552,13 +1618,13 @@ Bugs
 +--------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
 | Issue                                                                                                        | I&T Status        | Priority / Bug Severity   |
 +==============================================================================================================+===================+===========================+
-| `portal-drupal#197`_ Portal Target tab is not sorted and targets named without a LID reference are not shown | |:yellow_circle:| | s.medium                  |
-+--------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
 | `portal-drupal#170`_ Deployment works but shows an error message at the end                                  | |:yellow_circle:| | s.medium                  |
 +--------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
-| `portal-drupal#196`_ PDS4 document collections do not resolve to pds.mcp.nasa.gov URLs                       | |:yellow_circle:| | s.critical                |
-+--------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
 | `portal-drupal#194`_ Contact form confirmation message does not provide informative text                     | |:yellow_circle:| | s.medium                  |
++--------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
+| `portal-drupal#197`_ Portal Target tab is not sorted and targets named without a LID reference are not shown | |:yellow_circle:| | s.medium                  |
++--------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
+| `portal-drupal#196`_ PDS4 document collections do not resolve to pds.mcp.nasa.gov URLs                       | |:yellow_circle:| | s.critical                |
 +--------------------------------------------------------------------------------------------------------------+-------------------+---------------------------+
 
 Requirements
@@ -1607,11 +1673,11 @@ Bugs
 +---------------------------------------------------------------------------------------------+-------------------+---------------------------+
 | Issue                                                                                       | I&T Status        | Priority / Bug Severity   |
 +=============================================================================================+===================+===========================+
+| `portal-infra#180`_ Media uploads result in error message                                   | |:yellow_circle:| | s.high                    |
++---------------------------------------------------------------------------------------------+-------------------+---------------------------+
 | `portal-infra#192`_ Deployment failed with permissions issue in user_data                   | |:blue_circle:|   | unknown                   |
 +---------------------------------------------------------------------------------------------+-------------------+---------------------------+
 | `portal-infra#176`_ Portal Drupal—and other services—do not survive overnight or EC2 reboot | |:blue_circle:|   | unknown                   |
-+---------------------------------------------------------------------------------------------+-------------------+---------------------------+
-| `portal-infra#180`_ Media uploads result in error message                                   | |:yellow_circle:| | s.high                    |
 +---------------------------------------------------------------------------------------------+-------------------+---------------------------+
 
 --------
@@ -1670,7 +1736,7 @@ This section provides a summary of the issues addressed in this release, organiz
 +--------------------------------+--------+----------------+----------------+---------+----------+---------+
 | **Deep Archive**               | 2      | 0              | 0              | 0       | 0        | 2       |
 +--------------------------------+--------+----------------+----------------+---------+----------+---------+
-| **Devops**                     | 2      | 0              | 1              | 0       | 0        | 3       |
+| **Devops**                     | 3      | 0              | 1              | 0       | 0        | 4       |
 +--------------------------------+--------+----------------+----------------+---------+----------+---------+
 | **Nucleus**                    | 1      | 0              | 0              | 0       | 4        | 5       |
 +--------------------------------+--------+----------------+----------------+---------+----------+---------+
@@ -1682,15 +1748,15 @@ This section provides a summary of the issues addressed in this release, organiz
 +--------------------------------+--------+----------------+----------------+---------+----------+---------+
 | **Registry Tools**             | 19     | 0              | 9              | 0       | 8        | 36      |
 +--------------------------------+--------+----------------+----------------+---------+----------+---------+
-| **System Engineering**         | 2      | 0              | 1              | 0       | 9        | 12      |
+| **System Engineering**         | 3      | 0              | 1              | 0       | 9        | 13      |
 +--------------------------------+--------+----------------+----------------+---------+----------+---------+
-| **Validate**                   | 10     | 0              | 0              | 0       | 0        | 10      |
+| **Validate**                   | 10     | 2              | 1              | 0       | 0        | 13      |
 +--------------------------------+--------+----------------+----------------+---------+----------+---------+
 | **Web Content**                | 3      | 0              | 0              | 0       | 2        | 5       |
 +--------------------------------+--------+----------------+----------------+---------+----------+---------+
 | **Web Dev**                    | 9      | 0              | 1              | 0       | 3        | 13      |
 +--------------------------------+--------+----------------+----------------+---------+----------+---------+
-| **TOTAL**                      | **67** | **7**          | **39**         | **0**   | **52**   | **165** |
+| **TOTAL**                      | **69** | **9**          | **40**         | **0**   | **52**   | **170** |
 +--------------------------------+--------+----------------+----------------+---------+----------+---------+
 
 
@@ -1768,14 +1834,14 @@ as follows:
 .. _cloud-ops#34: https://github.com/NASA-PDS/cloud-ops/issues/34
 .. _cloud-ops#70: https://github.com/NASA-PDS/cloud-ops/issues/70
 .. _cloud-ops#71: https://github.com/NASA-PDS/cloud-ops/issues/71
-.. _outlaw-tracker#89: https://github.com/NASA-PDS/outlaw-tracker/issues/89
-.. _outlaw-tracker#86: https://github.com/NASA-PDS/outlaw-tracker/issues/86
 .. _outlaw-tracker#78: https://github.com/NASA-PDS/outlaw-tracker/issues/78
-.. _outlaw-tracker#76: https://github.com/NASA-PDS/outlaw-tracker/issues/76
+.. _outlaw-tracker#86: https://github.com/NASA-PDS/outlaw-tracker/issues/86
+.. _outlaw-tracker#74: https://github.com/NASA-PDS/outlaw-tracker/issues/74
+.. _outlaw-tracker#81: https://github.com/NASA-PDS/outlaw-tracker/issues/81
 .. _outlaw-tracker#77: https://github.com/NASA-PDS/outlaw-tracker/issues/77
 .. _outlaw-tracker#73: https://github.com/NASA-PDS/outlaw-tracker/issues/73
-.. _outlaw-tracker#81: https://github.com/NASA-PDS/outlaw-tracker/issues/81
-.. _outlaw-tracker#74: https://github.com/NASA-PDS/outlaw-tracker/issues/74
+.. _outlaw-tracker#76: https://github.com/NASA-PDS/outlaw-tracker/issues/76
+.. _outlaw-tracker#89: https://github.com/NASA-PDS/outlaw-tracker/issues/89
 .. _pdc-cds-infra#129: https://github.com/NASA-PDS/pdc-cds-infra/issues/129
 .. _pdc-cds-infra#141: https://github.com/NASA-PDS/pdc-cds-infra/issues/141
 .. _pdc-cds-infra#154: https://github.com/NASA-PDS/pdc-cds-infra/issues/154
@@ -1787,8 +1853,8 @@ as follows:
 .. _pdc-cds-infra#223: https://github.com/NASA-PDS/pdc-cds-infra/issues/223
 .. _pdc-cds-infra#48: https://github.com/NASA-PDS/pdc-cds-infra/issues/48
 .. _pdc-cds-infra#166: https://github.com/NASA-PDS/pdc-cds-infra/issues/166
-.. _pdc-cds-infra#121: https://github.com/NASA-PDS/pdc-cds-infra/issues/121
 .. _pdc-cds-infra#44: https://github.com/NASA-PDS/pdc-cds-infra/issues/44
+.. _pdc-cds-infra#121: https://github.com/NASA-PDS/pdc-cds-infra/issues/121
 .. _pdc-tenant-infra#27: https://github.com/NASA-PDS/pdc-tenant-infra/issues/27
 .. _pdc-tenant-infra#45: https://github.com/NASA-PDS/pdc-tenant-infra/issues/45
 .. _pdc-tenant-infra#46: https://github.com/NASA-PDS/pdc-tenant-infra/issues/46
@@ -1798,9 +1864,9 @@ as follows:
 .. _pdc-tenant-infra#51: https://github.com/NASA-PDS/pdc-tenant-infra/issues/51
 .. _pdc-tenant-infra#54: https://github.com/NASA-PDS/pdc-tenant-infra/issues/54
 .. _pdc-tenant-infra#80: https://github.com/NASA-PDS/pdc-tenant-infra/issues/80
-.. _pdc-tenant-infra#32: https://github.com/NASA-PDS/pdc-tenant-infra/issues/32
-.. _pdc-tenant-infra#72: https://github.com/NASA-PDS/pdc-tenant-infra/issues/72
 .. _pdc-tenant-infra#30: https://github.com/NASA-PDS/pdc-tenant-infra/issues/30
+.. _pdc-tenant-infra#72: https://github.com/NASA-PDS/pdc-tenant-infra/issues/72
+.. _pdc-tenant-infra#32: https://github.com/NASA-PDS/pdc-tenant-infra/issues/32
 .. _pdc-tenant-infra#29: https://github.com/NASA-PDS/pdc-tenant-infra/issues/29
 .. _pdc-tf-modules#51: https://github.com/NASA-PDS/pdc-tf-modules/issues/51
 .. _pdc-tf-modules#53: https://github.com/NASA-PDS/pdc-tf-modules/issues/53
@@ -1808,24 +1874,25 @@ as follows:
 .. _data-upload-manager#391: https://github.com/NASA-PDS/data-upload-manager/issues/391
 .. _data-upload-manager#390: https://github.com/NASA-PDS/data-upload-manager/issues/390
 .. _data-upload-manager#384: https://github.com/NASA-PDS/data-upload-manager/issues/384
-.. _data-upload-manager#392: https://github.com/NASA-PDS/data-upload-manager/issues/392
-.. _data-upload-manager#410: https://github.com/NASA-PDS/data-upload-manager/issues/410
 .. _data-upload-manager#387: https://github.com/NASA-PDS/data-upload-manager/issues/387
+.. _data-upload-manager#410: https://github.com/NASA-PDS/data-upload-manager/issues/410
+.. _data-upload-manager#392: https://github.com/NASA-PDS/data-upload-manager/issues/392
 .. _data-upload-manager#399: https://github.com/NASA-PDS/data-upload-manager/issues/399
 .. _data-upload-manager#412: https://github.com/NASA-PDS/data-upload-manager/issues/412
 .. _deep-archive#258: https://github.com/NASA-PDS/deep-archive/issues/258
 .. _deep-archive#260: https://github.com/NASA-PDS/deep-archive/issues/260
 .. _ldd-gen-action#10: https://github.com/NASA-PDS/ldd-gen-action/issues/10
 .. _pdsen-maven-parent#69: https://github.com/NASA-PDS/pdsen-maven-parent/issues/69
+.. _roundup-action#194: https://github.com/NASA-PDS/roundup-action/issues/194
 .. _roundup-action#182: https://github.com/NASA-PDS/roundup-action/issues/182
 .. _nucleus#178: https://github.com/NASA-PDS/nucleus/issues/178
 .. _nucleus#207: https://github.com/NASA-PDS/nucleus/issues/207
 .. _nucleus#225: https://github.com/NASA-PDS/nucleus/issues/225
 .. _nucleus#231: https://github.com/NASA-PDS/nucleus/issues/231
 .. _nucleus#222: https://github.com/NASA-PDS/nucleus/issues/222
-.. _o11y-cloudfront-batch#121: https://github.com/NASA-PDS/o11y-cloudfront-batch/issues/121
 .. _o11y-cloudfront-batch#146: https://github.com/NASA-PDS/o11y-cloudfront-batch/issues/146
 .. _o11y-cloudfront-batch#107: https://github.com/NASA-PDS/o11y-cloudfront-batch/issues/107
+.. _o11y-cloudfront-batch#121: https://github.com/NASA-PDS/o11y-cloudfront-batch/issues/121
 .. _o11y-cloudfront-batch#53: https://github.com/NASA-PDS/o11y-cloudfront-batch/issues/53
 .. _o11y-cloudfront-batch#112: https://github.com/NASA-PDS/o11y-cloudfront-batch/issues/112
 .. _o11y-platform#40: https://github.com/NASA-PDS/o11y-platform/issues/40
@@ -1842,16 +1909,16 @@ as follows:
 .. _pds4-information-model#1114: https://github.com/NASA-PDS/pds4-information-model/issues/1114
 .. _pds4-information-model#1115: https://github.com/NASA-PDS/pds4-information-model/issues/1115
 .. _pds4-information-model#1117: https://github.com/NASA-PDS/pds4-information-model/issues/1117
-.. _pds4-information-model#1037: https://github.com/NASA-PDS/pds4-information-model/issues/1037
-.. _pds4-information-model#1096: https://github.com/NASA-PDS/pds4-information-model/issues/1096
 .. _pds4-information-model#1094: https://github.com/NASA-PDS/pds4-information-model/issues/1094
 .. _pds4-information-model#1076: https://github.com/NASA-PDS/pds4-information-model/issues/1076
-.. _pds4-information-model#1109: https://github.com/NASA-PDS/pds4-information-model/issues/1109
-.. _pds4-information-model#1098: https://github.com/NASA-PDS/pds4-information-model/issues/1098
-.. _pds4-information-model#1097: https://github.com/NASA-PDS/pds4-information-model/issues/1097
+.. _pds4-information-model#1037: https://github.com/NASA-PDS/pds4-information-model/issues/1037
+.. _pds4-information-model#1096: https://github.com/NASA-PDS/pds4-information-model/issues/1096
 .. _pds4-information-model#1079: https://github.com/NASA-PDS/pds4-information-model/issues/1079
-.. _pds4-jparser#52: https://github.com/NASA-PDS/pds4-jparser/issues/52
+.. _pds4-information-model#1098: https://github.com/NASA-PDS/pds4-information-model/issues/1098
+.. _pds4-information-model#1109: https://github.com/NASA-PDS/pds4-information-model/issues/1109
+.. _pds4-information-model#1097: https://github.com/NASA-PDS/pds4-information-model/issues/1097
 .. _pds4-jparser#230: https://github.com/NASA-PDS/pds4-jparser/issues/230
+.. _pds4-jparser#52: https://github.com/NASA-PDS/pds4-jparser/issues/52
 .. _pds4-jparser#98: https://github.com/NASA-PDS/pds4-jparser/issues/98
 .. _pds4-jparser#15: https://github.com/NASA-PDS/pds4-jparser/issues/15
 .. _registry#517: https://github.com/NASA-PDS/registry/issues/517
@@ -1859,13 +1926,13 @@ as follows:
 .. _registry#609: https://github.com/NASA-PDS/registry/issues/609
 .. _registry#615: https://github.com/NASA-PDS/registry/issues/615
 .. _registry#620: https://github.com/NASA-PDS/registry/issues/620
+.. _registry#630: https://github.com/NASA-PDS/registry/issues/630
 .. _registry#582: https://github.com/NASA-PDS/registry/issues/582
 .. _registry#608: https://github.com/NASA-PDS/registry/issues/608
-.. _registry#630: https://github.com/NASA-PDS/registry/issues/630
 .. _registry-api#768: https://github.com/NASA-PDS/registry-api/issues/768
-.. _registry-api#829: https://github.com/NASA-PDS/registry-api/issues/829
 .. _registry-api#832: https://github.com/NASA-PDS/registry-api/issues/832
 .. _registry-api#830: https://github.com/NASA-PDS/registry-api/issues/830
+.. _registry-api#829: https://github.com/NASA-PDS/registry-api/issues/829
 .. _registry-api#788: https://github.com/NASA-PDS/registry-api/issues/788
 .. _registry-api#860: https://github.com/NASA-PDS/registry-api/issues/860
 .. _registry-api#759: https://github.com/NASA-PDS/registry-api/issues/759
@@ -1878,14 +1945,14 @@ as follows:
 .. _registry-legacy-solr#307: https://github.com/NASA-PDS/registry-legacy-solr/issues/307
 .. _registry-legacy-solr#286: https://github.com/NASA-PDS/registry-legacy-solr/issues/286
 .. _registry-legacy-solr#292: https://github.com/NASA-PDS/registry-legacy-solr/issues/292
-.. _registry-legacy-solr#318: https://github.com/NASA-PDS/registry-legacy-solr/issues/318
 .. _registry-legacy-solr#317: https://github.com/NASA-PDS/registry-legacy-solr/issues/317
 .. _registry-legacy-solr#315: https://github.com/NASA-PDS/registry-legacy-solr/issues/315
+.. _registry-legacy-solr#318: https://github.com/NASA-PDS/registry-legacy-solr/issues/318
+.. _registry-loader#147: https://github.com/NASA-PDS/registry-loader/issues/147
 .. _registry-loader#169: https://github.com/NASA-PDS/registry-loader/issues/169
 .. _registry-loader#179: https://github.com/NASA-PDS/registry-loader/issues/179
-.. _registry-loader#188: https://github.com/NASA-PDS/registry-loader/issues/188
-.. _registry-loader#147: https://github.com/NASA-PDS/registry-loader/issues/147
 .. _registry-loader#160: https://github.com/NASA-PDS/registry-loader/issues/160
+.. _registry-loader#188: https://github.com/NASA-PDS/registry-loader/issues/188
 .. _registry-loader#157: https://github.com/NASA-PDS/registry-loader/issues/157
 .. _registry-sweepers#289: https://github.com/NASA-PDS/registry-sweepers/issues/289
 .. _registry-sweepers#312: https://github.com/NASA-PDS/registry-sweepers/issues/312
@@ -1893,6 +1960,7 @@ as follows:
 .. _.github#23: https://github.com/NASA-PDS/.github/issues/23
 .. _lasso-issues#75: https://github.com/NASA-PDS/lasso-issues/issues/75
 .. _lasso-issues#71: https://github.com/NASA-PDS/lasso-issues/issues/71
+.. _lasso-requirements#3: https://github.com/NASA-PDS/lasso-requirements/issues/3
 .. _systems-engineering#159: https://github.com/NASA-PDS/systems-engineering/issues/159
 .. _systems-engineering#165: https://github.com/NASA-PDS/systems-engineering/issues/165
 .. _systems-engineering#173: https://github.com/NASA-PDS/systems-engineering/issues/173
@@ -1902,32 +1970,35 @@ as follows:
 .. _systems-engineering#199: https://github.com/NASA-PDS/systems-engineering/issues/199
 .. _systems-engineering#200: https://github.com/NASA-PDS/systems-engineering/issues/200
 .. _systems-engineering#201: https://github.com/NASA-PDS/systems-engineering/issues/201
-.. _validate#1698: https://github.com/NASA-PDS/validate/issues/1698
-.. _validate#1632: https://github.com/NASA-PDS/validate/issues/1632
-.. _validate#1656: https://github.com/NASA-PDS/validate/issues/1656
-.. _validate#1691: https://github.com/NASA-PDS/validate/issues/1691
-.. _validate#1735: https://github.com/NASA-PDS/validate/issues/1735
-.. _validate#1684: https://github.com/NASA-PDS/validate/issues/1684
-.. _validate#1726: https://github.com/NASA-PDS/validate/issues/1726
-.. _validate#1738: https://github.com/NASA-PDS/validate/issues/1738
 .. _validate#1696: https://github.com/NASA-PDS/validate/issues/1696
+.. _validate#1684: https://github.com/NASA-PDS/validate/issues/1684
+.. _validate#1632: https://github.com/NASA-PDS/validate/issues/1632
+.. _validate#1738: https://github.com/NASA-PDS/validate/issues/1738
+.. _validate#1726: https://github.com/NASA-PDS/validate/issues/1726
+.. _validate#1656: https://github.com/NASA-PDS/validate/issues/1656
+.. _validate#1735: https://github.com/NASA-PDS/validate/issues/1735
+.. _validate#1691: https://github.com/NASA-PDS/validate/issues/1691
 .. _validate#1687: https://github.com/NASA-PDS/validate/issues/1687
+.. _validate#1698: https://github.com/NASA-PDS/validate/issues/1698
+.. _validate#1713: https://github.com/NASA-PDS/validate/issues/1713
+.. _validate#1620: https://github.com/NASA-PDS/validate/issues/1620
+.. _validate#150: https://github.com/NASA-PDS/validate/issues/150
 .. _EdWG#53: https://github.com/NASA-PDS/EdWG/issues/53
 .. _EdWG#140: https://github.com/NASA-PDS/EdWG/issues/140
-.. _portal#164: https://github.com/NASA-PDS/portal/issues/164
 .. _portal#167: https://github.com/NASA-PDS/portal/issues/167
+.. _portal#164: https://github.com/NASA-PDS/portal/issues/164
 .. _portal#166: https://github.com/NASA-PDS/portal/issues/166
 .. _portal-drupal#186: https://github.com/NASA-PDS/portal-drupal/issues/186
 .. _portal-drupal#190: https://github.com/NASA-PDS/portal-drupal/issues/190
-.. _portal-drupal#197: https://github.com/NASA-PDS/portal-drupal/issues/197
 .. _portal-drupal#170: https://github.com/NASA-PDS/portal-drupal/issues/170
-.. _portal-drupal#196: https://github.com/NASA-PDS/portal-drupal/issues/196
 .. _portal-drupal#194: https://github.com/NASA-PDS/portal-drupal/issues/194
+.. _portal-drupal#197: https://github.com/NASA-PDS/portal-drupal/issues/197
+.. _portal-drupal#196: https://github.com/NASA-PDS/portal-drupal/issues/196
 .. _portal-drupal#22: https://github.com/NASA-PDS/portal-drupal/issues/22
 .. _portal-infra#189: https://github.com/NASA-PDS/portal-infra/issues/189
+.. _portal-infra#180: https://github.com/NASA-PDS/portal-infra/issues/180
 .. _portal-infra#192: https://github.com/NASA-PDS/portal-infra/issues/192
 .. _portal-infra#176: https://github.com/NASA-PDS/portal-infra/issues/176
-.. _portal-infra#180: https://github.com/NASA-PDS/portal-infra/issues/180
 .. _portal-search#30: https://github.com/NASA-PDS/portal-search/issues/30
 .. _portal-search#31: https://github.com/NASA-PDS/portal-search/issues/31
 .. _Software Release Summary (B19): https://nasa-pds.github.io/releases/19/index.html
